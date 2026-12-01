@@ -34,6 +34,18 @@ HELPER_MODEL = os.environ.get("HELPER_MODEL", MODEL)  # same model by default; a
 MAX_CRITIC_RUNS = 2  # per conversation, so the critic can't loop forever
 NUM_CTX = 16384  # same as the conversation agent in ollama_agent.py (see _ask)
 
+
+# JSON schemas the helper answers must follow. Ollama enforces them while the model writes (structured
+# outputs), so a helper can't skip a field. The critic must write customer_wants before problems.
+READER_SCHEMA = {"type": "object", "required": ["mood", "why"], "properties": {
+    "mood": {"type": "string", "enum": ["rushed", "unsure", "normal"]}, "why": {"type": "string"}}}
+VALIDATOR_SCHEMA = {"type": "object", "required": ["reason", "approve", "ask"], "properties": {
+    "reason": {"type": "string"}, "approve": {"type": "boolean"}, "ask": {"type": "string"}}}
+CRITIC_SCHEMA = {"type": "object", "required": ["customer_wants", "problems"], "properties": {
+    "customer_wants": {"type": "array", "items": {"type": "string"}},
+    "problems": {"type": "array", "items": {"type": "object", "required": ["problem"], "properties": {
+        "line_number": {"type": "integer"}, "problem": {"type": "string"}}}}}}
+
 READER_PROMPT = """\
 You read drive-thru customers. Given the recent conversation and the customer's latest words, \
 decide how the customer is acting right now:
@@ -69,7 +81,7 @@ Reject it ONLY if you are confident it is wrong, for example:
 duplicate it).
 
 Answer with JSON only:
-{"approve": true | false, "reason": "<short reason>", "ask": "<if rejected: the question the \
+{"reason": "<short reason>", "approve": true | false, "ask": "<if rejected: the question the \
 assistant should ask the customer, else empty>"}"""
 
 CRITIC_PROMPT = """\
@@ -130,7 +142,7 @@ class MultiAgent(OllamaAgent):
             return "(empty)"
         return "\n".join(f"line {i + 1}: {l.describe()}" for i, l in enumerate(self.order.lines))
 
-    def _ask(self, role: str, system: str, user: str) -> dict:
+    def _ask(self, role: str, system: str, user: str, schema: dict | None = None) -> dict:
         """One helper-agent call. Returns its JSON answer, or {} if the call or the JSON failed
         (a failed helper never blocks the order: callers treat {} as 'no objection')."""
         t0 = time.perf_counter()
@@ -140,7 +152,7 @@ class MultiAgent(OllamaAgent):
                 resp = self.client.chat(
                     model=self.helper_model,
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                    format="json",
+                    format=schema or "json",
                     think=False,
                     keep_alive="30m",
                     # Must match the conversation agent's num_ctx (ollama_agent.py). A different context size
@@ -170,7 +182,7 @@ class MultiAgent(OllamaAgent):
     def _read_customer(self, customer_text: str) -> str | None:
         """Classify the customer's mood; return a note for the conversation agent, or None."""
         self.stats["reader_calls"] += 1
-        answer = self._ask("reader", READER_PROMPT,
+        answer = self._ask("reader", READER_PROMPT, schema=READER_SCHEMA, user=
                            f"Recent conversation:\n{self._transcript(last=6)}\n\n"
                            f"Customer's latest words: {customer_text}")
         mood = str(answer.get("mood", "normal")).lower()
@@ -210,7 +222,7 @@ class MultiAgent(OllamaAgent):
     def _validate(self, name: str, args: dict) -> str | None:
         """Return an error message if the validator rejects the call, else None."""
         self.stats["validator_calls"] += 1
-        answer = self._ask("validator", VALIDATOR_PROMPT,
+        answer = self._ask("validator", VALIDATOR_PROMPT, schema=VALIDATOR_SCHEMA, user=
                            f"Recent conversation:\n{self._transcript(last=8)}\n\n"
                            f"Current order:\n{self._order_text()}\n\n"
                            f"Proposed change: {name}({json.dumps(args)})")
@@ -229,7 +241,7 @@ class MultiAgent(OllamaAgent):
             return output
         self.critic_runs += 1
         self.stats["critic_calls"] += 1
-        answer = self._ask("critic", CRITIC_PROMPT,
+        answer = self._ask("critic", CRITIC_PROMPT, schema=CRITIC_SCHEMA, user=
                            f"Full conversation:\n{self._transcript()}\n\nOrder lines:\n{self._order_text()}")
         problems = [p for p in answer.get("problems", []) if isinstance(p, dict) and p.get("problem")]
         if not problems:

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Orders</title>
+<style>
+  :root {
+    --bg: #f4f2f7; --panel: #ffffff; --card: #ffffff; --ink: #1c1922; --muted: #6b6577; --line: #e3deea;
+    --accent: #6b2fd6; --accent-soft: #efe7fd; --ok: #1d8a4e; --ok-soft: #e3f4ea; --warn: #b4540c;
+    --warn-soft: #fdf0e3; --late: #c4283c; --late-soft: #fde8eb; --live: #2563c9; --live-soft: #e6eefc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131118; --panel: #1b1922; --card: #23202c; --ink: #ece8f3; --muted: #9a93a8; --line: #322d3d;
+            --accent: #a57cff; --accent-soft: #2c2340; --ok: #4cc785; --ok-soft: #173326; --warn: #f0a35a;
+            --warn-soft: #3a2a18; --late: #ff6b7d; --late-soft: #3d1a22; --live: #6aa1ff; --live-soft: #1a2640; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 20px;
+           border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+  h1 { font-size: 19px; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 5px 11px; font-size: 13px; color: var(--muted); }
+  .stat b { color: var(--ink); font-size: 15px; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .right { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+  .conn { width: 9px; height: 9px; border-radius: 50%; background: var(--late); display: inline-block; margin-right: 6px; }
+  .conn.on { background: var(--ok); }
+  #clock { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); font-size: 15px; }
+  button { font: inherit; border: 0; border-radius: 9px; padding: 8px 14px; cursor: pointer; font-weight: 600;
+           background: var(--accent); color: #fff; }
+  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 500; padding: 6px 10px; }
+  button.ghost:hover { color: var(--ink); }
+
+  main { display: grid; grid-template-columns: repeat(4, minmax(240px, 1fr)); gap: 14px; padding: 16px 20px;
+         align-items: start; }
+  @media (max-width: 1100px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { main { grid-template-columns: 1fr; padding: 12px 16px; } header { padding: 12px 16px; } }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-height: 160px; }
+  .col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 2px 4px 12px;
+            display: flex; justify-content: space-between; align-items: center; }
+  .count { background: var(--bg); border-radius: 20px; padding: 1px 9px; font-size: 12px; color: var(--ink); }
+  .cards { display: grid; gap: 10px; }
+  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 22px 6px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+          border-radius: 11px; padding: 11px 12px; display: grid; gap: 8px; }
+  .card.fresh { animation: pop .9s ease-out; }
+  @keyframes pop { 0% { box-shadow: 0 0 0 6px var(--accent-soft); transform: scale(1.02); } 100% { box-shadow: none; transform: none; } }
+  .card.s-preparing { border-left-color: var(--warn); }
+  .card.s-ready { border-left-color: var(--ok); }
+  .card.live { border-left-color: var(--live); border-style: dashed solid dashed solid; border-left-style: solid; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .who { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+  .oid { color: var(--muted); font-size: 12px; font-weight: 500; margin-left: 4px; }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; padding: 1px 8px; border-radius: 7px;
+           background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+  .timer.warn { background: var(--warn-soft); color: var(--warn); }
+  .timer.late { background: var(--late-soft); color: var(--late); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+           color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .items li { display: grid; grid-template-columns: 30px 1fr; gap: 2px 6px; }
+  .qty { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 600; }
+  .mods { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+  .mod { font-size: 12px; padding: 0 6px; border-radius: 5px; background: var(--bg); color: var(--ink); }
+  .mod.no { background: var(--late-soft); color: var(--late); font-weight: 600; }
+  .mod.add { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .mod.note { background: var(--warn-soft); color: var(--warn); font-style: italic; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .total { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; gap: 6px; }
+  .s-preparing .go { background: var(--ok); }
+  .s-ready .go { background: var(--ink); color: var(--panel); }
+  .state { font-size: 12px; font-weight: 600; color: var(--live); display: flex; align-items: center; gap: 6px; }
+  .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .heard { font-size: 13px; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+
+  section.done { margin: 0 20px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  @media (max-width: 620px) { section.done { margin: 0 16px 20px; } }
+  section.done h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+  #doneList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  #doneList li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  #doneList li:first-child { border-top: 0; }
+  .dname { font-weight: 600; min-width: 90px; }
+  .dmeta { color: var(--muted); flex: 1; min-width: 160px; }
+  .cancelled .dname { text-decoration: line-through; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kitchen Orders</h1>
+  <div class="stats">
+    <span class="stat">Open<b id="stOpen">0</b></span>
+    <span class="stat">Avg wait<b id="stWait">–</b></span>
+    <span class="stat">Done today<b id="stDone">0</b></span>
+    <span class="stat">Sales today<b id="stSales">$0.00</b></span>
+  </div>
+  <div class="right">
+    <button id="sound" class="ghost" title="Play a chime when a new order arrives">Sound off</button>
+    <span><span id="conn" class="conn"></span><span id="connText">Connecting</span></span>
+    <span id="clock"></span>
+  </div>
+</header>
+
+<main>
+  <div class="col"><h2>Now ordering <span class="count" id="c-live">0</span></h2><div class="cards" id="live"></div></div>
+  <div class="col"><h2>New <span class="count" id="c-new">0</span></h2><div class="cards" id="new"></div></div>
+  <div class="col"><h2>Preparing <span class="count" id="c-preparing">0</span></h2><div class="cards" id="preparing"></div></div>
+  <div class="col"><h2>Ready <span class="count" id="c-ready">0</span></h2><div class="cards" id="ready"></div></div>
+</main>
+
+<section class="done">
+  <h2>Recently done</h2>
+  <ul id="doneList"></ul>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + (n || 0).toFixed(2);
+const orders = new Map();   // order_id -> record
+const live = new Map();     // session id -> cart
+const fresh = new Set();    // ids to animate once
+let clockOffset = 0;        // server time - browser time, seconds
+let soundOn = false, audioCtx = null, firstSnapshot = true;
+const now = () => Date.now() / 1000 + clockOffset;
+
+const TYPE = { drive_thru: "Drive-thru", pickup: "Pickup", dine_in: "Dine in" };
+const NEXT_LABEL = { new: "Start", preparing: "Ready", ready: "Picked up" };
+const WARN_AFTER = 5 * 60, LATE_AFTER = 10 * 60;   // seconds since the order came in
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function fmtElapsed(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}:${String(s).padStart(2, "0")}`;
+}
+function timerEl(since) {
+  const t = el("span", "timer");
+  t.dataset.since = since;
+  paintTimer(t);
+  return t;
+}
+function paintTimer(t) {
+  const age = now() - Number(t.dataset.since);
+  t.textContent = fmtElapsed(age);
+  t.classList.toggle("warn", age >= WARN_AFTER && age < LATE_AFTER);
+  t.classList.toggle("late", age >= LATE_AFTER);
+}
+
+// One kitchen line: "2  Crunchwrap Supreme" with its changes as tags underneath.
+function itemEl(it) {
+  const li = el("li");
+  li.append(el("span", "qty", it.quantity + "×"), el("span", "name", (it.size ? cap(it.size) + " " : "") + (it.spoken || it.name)));
+  const mods = el("div", "mods");
+  const tag = (cls, text) => mods.append(el("span", "mod " + cls, text));
+  if (it.protein) tag("", "sub " + it.protein.replace(/_/g, " "));
+  if (it.style) tag("", it.style);
+  if (it.choice) tag("", it.choice.replace(/_/g, " "));
+  for (const c of it.changes || []) tag(c.action === "no" ? "no" : (c.action === "easy" ? "" : "add"), `${c.action} ${c.ingredient}`);
+  if ((it.sauces || []).length) tag("", it.sauces.join(", ") + " sauce");
+  if (it.notes) tag("note", it.notes);
+  if (mods.children.length) li.append(mods);
+  return li;
+}
+// Sauce packets for the bag, e.g. "2 fire, 1 diablo".
+const sauceText = (s) => Object.entries(s || {}).map(([k, n]) => `${n} ${k}`).join(", ");
+function sauceEl(text) {
+  const li = el("li");
+  li.append(el("span", "qty", ""), el("span", "name", "Sauces"));
+  const mods = el("div", "mods");
+  mods.append(el("span", "mod add", text));
+  li.append(mods);
+  return li;
+}
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function orderCard(o) {
+  const card = el("div", `card s-${o.status}` + (fresh.has(o.order_id) ? " fresh" : ""));
+  fresh.delete(o.order_id);
+  const top = el("div", "top");
+  const who = el("div", "who", o.order_number ? `Order ${o.order_number}` : (o.customer_name || "Guest"));
+  if (o.customer_name && o.order_number) who.append(el("span", "oid", o.customer_name));
+  top.append(who, timerEl(o.created_ts));
+  const items = el("ul", "items");
+  for (const it of o.items || []) items.append(itemEl(it));
+  const sauces = sauceText(o.sauces);
+  if (sauces) items.append(sauceEl(sauces));
+  const foot = el("div", "foot");
+  const left = el("div");
+  left.append(el("span", "badge", TYPE[o.order_type] || o.order_type), document.createTextNode(" "), el("span", "total", money(o.total)));
+  if (o.round_up) left.append(el("span", "oid", `incl. ${money(o.round_up)} round-up`));
+  const actions = el("div", "actions");
+  if (o.status === "new") {
+    const x = el("button", "ghost", "Cancel");
+    x.onclick = () => { if (confirm(`Cancel order ${o.order_number || o.order_id}?`)) setStatus(o.order_id, "cancelled"); };
+    actions.append(x);
+  }
+  const go = el("button", "go", NEXT_LABEL[o.status]);
+  go.onclick = () => setStatus(o.order_id);
+  actions.append(go);
+  foot.append(left, actions);
+  card.append(top, items, foot);
+  return card;
+}
+
+function liveCard(c) {
+  const card = el("div", "card live");
+  const top = el("div", "top");
+  top.append(el("div", "who", "Customer " + c.id), timerEl(c.started));
+  const label = { listening: "Listening", thinking: "Thinking", speaking: "AI talking" }[c.state] || c.state;
+  card.append(top, el("div", "state", label));
+  if (c.last_heard) card.append(el("div", "heard", `“${c.last_heard}”`));
+  const items = el("ul", "items");
+  for (const it of c.items || []) items.append(itemEl(it));
+  if (sauceText(c.sauces)) items.append(sauceEl(sauceText(c.sauces)));
+  if (!(c.items || []).length) items.append(el("li", "empty", "No items yet"));
+  const foot = el("div", "foot");
+  foot.append(el("span", "badge", "Live cart"), el("span", "total", money(c.total)));
+  card.append(items, foot);
+  return card;
+}
+
+function render() {
+  const cols = { new: [], preparing: [], ready: [] }, done = [];
+  for (const o of orders.values()) (cols[o.status] || done).push(o);
+  for (const [status, list] of Object.entries(cols)) {
+    const box = $(status);
+    box.replaceChildren(...list.sort((a, b) => a.created_ts - b.created_ts).map(orderCard));
+    if (!list.length) box.append(el("div", "empty", status === "new" ? "Waiting for orders" : "Nothing here"));
+    $("c-" + status).textContent = list.length;
+  }
+  const lb = $("live");
+  const carts = [...live.values()].sort((a, b) => a.started - b.started);
+  lb.replaceChildren(...carts.map(liveCard));
+  if (!carts.length) lb.append(el("div", "empty", "No one is ordering right now"));
+  $("c-live").textContent = carts.length;
+
+  // Recently done (completed or cancelled), newest first
+  const lastTime = (o) => Math.max(...Object.values(o.status_times || { x: o.created_ts }));
+  done.sort((a, b) => lastTime(b) - lastTime(a));
+  const ul = $("doneList");
+  ul.replaceChildren(...done.slice(0, 10).map((o) => {
+    const li = el("li", o.status === "cancelled" ? "cancelled" : "");
+    const took = o.status_times?.completed ? " · took " + fmtElapsed(o.status_times.completed - o.created_ts) : "";
+    li.append(el("span", "dname", o.order_number ? `Order ${o.order_number}` : (o.customer_name || "Guest")),
+              el("span", "dmeta", `${(o.items || []).reduce((n, i) => n + i.quantity, 0)} items · ${money(o.total)}` +
+                                   (o.status === "cancelled" ? " · cancelled" : took)));
+    const back = el("button", "ghost", "Recall");
+    back.title = "Put it back on the board";
+    back.onclick = () => setStatus(o.order_id, o.status === "cancelled" ? "new" : "ready");
+    li.append(back);
+    return li;
+  }));
+  if (!done.length) ul.append(el("li", "empty", "Nothing finished yet"));
+  stats();
+}
+
+function stats() {
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const today = start.getTime() / 1000;
+  let open = 0, doneToday = 0, sales = 0, waits = [];
+  for (const o of orders.values()) {
+    if (["new", "preparing", "ready"].includes(o.status)) { open++; waits.push(now() - o.created_ts); }
+    if (o.created_ts >= today && o.status !== "cancelled") sales += o.total || 0;
+    if (o.status === "completed" && (o.status_times?.completed || 0) >= today) doneToday++;
+  }
+  $("stOpen").textContent = open;
+  $("stDone").textContent = doneToday;
+  $("stSales").textContent = money(sales);
+  $("stWait").textContent = waits.length ? fmtElapsed(waits.reduce((a, b) => a + b, 0) / waits.length) : "–";
+}
+
+async function setStatus(id, status) {
+  const r = await fetch(`/api/orders/${encodeURIComponent(id)}/status`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(status ? { status } : {}),
+  });
+  if (!r.ok) alert("Couldn't update the order: " + (await r.text()));
+}
+
+function chime() {
+  if (!soundOn) return;
+  audioCtx = audioCtx || new AudioContext();
+  const t = audioCtx.currentTime;
+  for (const [f, d] of [[880, 0], [1320, 0.14]]) {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.25, t + d + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.35);
+    o.start(t + d); o.stop(t + d + 0.4);
+  }
+}
+$("sound").onclick = () => {
+  soundOn = !soundOn;
+  $("sound").textContent = soundOn ? "Sound on" : "Sound off";
+  if (soundOn) { audioCtx = audioCtx || new AudioContext(); chime(); }
+};
+
+function connect() {
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/dashboard`);
+  ws.onopen = () => { $("conn").className = "conn on"; $("connText").textContent = "Live"; };
+  ws.onclose = () => {
+    $("conn").className = "conn"; $("connText").textContent = "Reconnecting";
+    setTimeout(connect, 1500);
+  };
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === "snapshot") {
+      clockOffset = m.server_time - Date.now() / 1000;
+      orders.clear(); live.clear();
+      for (const o of m.orders) orders.set(o.order_id, o);
+      for (const c of m.live) live.set(c.id, c);
+      firstSnapshot = false;
+    } else if (m.type === "order") {
+      if (!orders.has(m.order.order_id)) { fresh.add(m.order.order_id); chime(); }
+      orders.set(m.order.order_id, m.order);
+    } else if (m.type === "order_removed") {
+      orders.delete(m.order_id);
+    } else if (m.type === "live") {
+      live.set(m.cart.id, m.cart);
+    } else if (m.type === "live_done") {
+      live.delete(m.id);
+    }
+    render();
+  };
+}
+
+setInterval(() => {
+  document.querySelectorAll(".timer").forEach(paintTimer);
+  $("clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  stats();
+}, 1000);
+render();
+connect();
+</script>
+</body>
+</html>

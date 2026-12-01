@@ -1,0 +1,9 @@
+anthropic>=2.8
+ollama>=0.6
+python-dotenv
+pytest
+mlx-whisper
+kokoro-onnx
+fastapi
+uvicorn[standard]
+soundfile

@@ -1,0 +1,940 @@
+{
+  "_meta": {
+    "restaurant": "Taco Bell (unofficial demo menu)",
+    "currency": "USD",
+    "notes": [
+      "Prices are approximate US averages and vary by location; update before any real use.",
+      "aliases = how customers actually say things out loud; used to match speech-to-text output.",
+      "spoken = how the AI should say the item name back."
+    ]
+  },
+  "modifier_groups": {
+    "ingredient_changes": {
+      "description": "Applies to any item's listed ingredients",
+      "actions": {
+        "no": {
+          "price": 0.0,
+          "say": "no {x}"
+        },
+        "easy": {
+          "price": 0.0,
+          "say": "easy {x}",
+          "aliases": [
+            "light",
+            "a little",
+            "less"
+          ]
+        },
+        "extra": {
+          "price": 0.5,
+          "say": "extra {x}"
+        },
+        "add": {
+          "price": 0.5,
+          "say": "add {x}"
+        }
+      },
+      "add_price_overrides": {
+        "guacamole": 1.0,
+        "steak": 1.5,
+        "chicken": 1.0,
+        "beef": 1.0,
+        "potatoes": 0.5
+      }
+    },
+    "protein_swap": {
+      "options": {
+        "beef": {
+          "price": 0.0,
+          "aliases": [
+            "ground beef",
+            "seasoned beef",
+            "meat"
+          ]
+        },
+        "chicken": {
+          "price": 0.5,
+          "aliases": [
+            "grilled chicken"
+          ]
+        },
+        "steak": {
+          "price": 1.0,
+          "aliases": [
+            "grilled steak"
+          ]
+        },
+        "beans": {
+          "price": 0.0,
+          "aliases": [
+            "refried beans",
+            "bean"
+          ]
+        },
+        "black_beans": {
+          "price": 0.0,
+          "aliases": [
+            "black bean"
+          ]
+        },
+        "potatoes": {
+          "price": 0.0,
+          "aliases": [
+            "potato",
+            "spicy potatoes"
+          ]
+        }
+      }
+    },
+    "style": {
+      "options": {
+        "fresco": {
+          "price": 0.0,
+          "description": "Replaces cheese, sour cream and creamy sauces with pico de gallo",
+          "aliases": [
+            "fresco style"
+          ]
+        },
+        "supreme": {
+          "price": 0.7,
+          "description": "Adds sour cream and tomatoes",
+          "aliases": [
+            "make it supreme"
+          ]
+        },
+        "vegetarian": {
+          "price": 0.0,
+          "description": "Swap meat for black beans",
+          "aliases": [
+            "veggie",
+            "no meat"
+          ]
+        }
+      }
+    },
+    "drink_size": {
+      "options": {
+        "small": {
+          "price_delta": 0.0
+        },
+        "medium": {
+          "price_delta": 0.3,
+          "default": true,
+          "aliases": [
+            "regular"
+          ]
+        },
+        "large": {
+          "price_delta": 0.6,
+          "aliases": [
+            "big"
+          ]
+        }
+      }
+    },
+    "sauce_packets": {
+      "free": true,
+      "options": [
+        "mild",
+        "hot",
+        "fire",
+        "diablo"
+      ]
+    },
+    "round_up": {
+      "charity": "Live Más Foundation"
+    }
+  },
+  "categories": [
+    {
+      "id": "tacos",
+      "name": "Tacos",
+      "items": [
+        {
+          "id": "crunchy_taco",
+          "name": "Crunchy Taco",
+          "price": 1.99,
+          "ingredients": [
+            "beef",
+            "lettuce",
+            "cheddar cheese"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "crunchy",
+            "hard taco",
+            "hard shell taco",
+            "taco"
+          ]
+        },
+        {
+          "id": "soft_taco",
+          "name": "Soft Taco",
+          "price": 1.99,
+          "ingredients": [
+            "beef",
+            "lettuce",
+            "cheddar cheese"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "soft shell taco",
+            "beef soft taco"
+          ]
+        },
+        {
+          "id": "crunchy_taco_supreme",
+          "name": "Crunchy Taco Supreme",
+          "price": 2.69,
+          "ingredients": [
+            "beef",
+            "lettuce",
+            "cheddar cheese",
+            "sour cream",
+            "tomatoes"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "crunchy supreme",
+            "taco supreme"
+          ]
+        },
+        {
+          "id": "soft_taco_supreme",
+          "name": "Soft Taco Supreme",
+          "price": 2.69,
+          "ingredients": [
+            "beef",
+            "lettuce",
+            "cheddar cheese",
+            "sour cream",
+            "tomatoes"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "soft supreme"
+          ]
+        },
+        {
+          "id": "doritos_locos_taco",
+          "name": "Nacho Cheese Doritos Locos Taco",
+          "spoken": "Doritos Locos Taco",
+          "price": 2.49,
+          "ingredients": [
+            "beef",
+            "lettuce",
+            "cheddar cheese"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "doritos taco",
+            "dlt",
+            "doritos locos",
+            "dorito taco"
+          ]
+        },
+        {
+          "id": "chicken_soft_taco",
+          "name": "Chicken Soft Taco",
+          "price": 2.49,
+          "ingredients": [
+            "chicken",
+            "lettuce",
+            "cheddar cheese",
+            "creamy chipotle sauce"
+          ],
+          "aliases": [
+            "chicken taco"
+          ]
+        },
+        {
+          "id": "spicy_potato_soft_taco",
+          "name": "Spicy Potato Soft Taco",
+          "price": 1.29,
+          "ingredients": [
+            "potatoes",
+            "lettuce",
+            "cheddar cheese",
+            "chipotle sauce"
+          ],
+          "aliases": [
+            "potato taco",
+            "spicy potato taco"
+          ]
+        },
+        {
+          "id": "cheesy_gordita_crunch",
+          "name": "Cheesy Gordita Crunch",
+          "price": 4.69,
+          "ingredients": [
+            "flatbread",
+            "three-cheese blend",
+            "crunchy taco shell",
+            "beef",
+            "spicy ranch",
+            "lettuce",
+            "cheddar cheese"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "gordita crunch",
+            "cheesy gordita",
+            "cgc",
+            "gordita"
+          ],
+          "ask_protein": [
+            "beef",
+            "chicken",
+            "steak",
+            "black_beans"
+          ]
+        },
+        {
+          "id": "chalupa_supreme",
+          "name": "Chalupa Supreme",
+          "price": 4.69,
+          "ingredients": [
+            "chalupa shell",
+            "beef",
+            "sour cream",
+            "lettuce",
+            "tomatoes",
+            "three-cheese blend"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "chalupa"
+          ],
+          "ask_protein": [
+            "beef",
+            "chicken",
+            "steak",
+            "black_beans"
+          ]
+        },
+        {
+          "id": "cantina_chicken_taco",
+          "name": "Cantina Chicken Taco",
+          "price": 3.49,
+          "ingredients": [
+            "slow-roasted chicken",
+            "avocado verde salsa",
+            "purple cabbage",
+            "pico de gallo",
+            "lettuce",
+            "cheese"
+          ],
+          "aliases": [
+            "cantina taco",
+            "cantina chicken"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burritos",
+      "name": "Burritos",
+      "items": [
+        {
+          "id": "bean_burrito",
+          "name": "Bean Burrito",
+          "price": 1.99,
+          "ingredients": [
+            "refried beans",
+            "cheddar cheese",
+            "onions",
+            "red sauce"
+          ],
+          "aliases": [
+            "bean"
+          ]
+        },
+        {
+          "id": "cheesy_bean_rice_burrito",
+          "name": "Cheesy Bean and Rice Burrito",
+          "price": 1.49,
+          "ingredients": [
+            "refried beans",
+            "seasoned rice",
+            "nacho cheese sauce",
+            "creamy jalapeño sauce"
+          ],
+          "aliases": [
+            "cheesy bean and rice",
+            "bean and rice burrito",
+            "bean and rice"
+          ]
+        },
+        {
+          "id": "beefy_5_layer",
+          "name": "Beefy 5-Layer Burrito",
+          "spoken": "Beefy Five-Layer Burrito",
+          "price": 3.29,
+          "ingredients": [
+            "beef",
+            "refried beans",
+            "nacho cheese sauce",
+            "sour cream",
+            "cheddar cheese"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "five layer",
+            "5 layer",
+            "beefy five layer",
+            "beefy 5 layer"
+          ]
+        },
+        {
+          "id": "burrito_supreme",
+          "name": "Burrito Supreme",
+          "price": 4.99,
+          "ingredients": [
+            "beef",
+            "refried beans",
+            "red sauce",
+            "sour cream",
+            "lettuce",
+            "cheddar cheese",
+            "onions",
+            "tomatoes"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "supreme burrito"
+          ],
+          "ask_protein": [
+            "beef",
+            "chicken",
+            "steak",
+            "black_beans"
+          ]
+        },
+        {
+          "id": "grilled_cheese_burrito",
+          "name": "Grilled Cheese Burrito",
+          "price": 5.29,
+          "ingredients": [
+            "beef",
+            "seasoned rice",
+            "nacho cheese sauce",
+            "spicy ranch",
+            "red tortilla strips",
+            "sour cream",
+            "three-cheese blend"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "gcb",
+            "grilled cheese"
+          ],
+          "ask_protein": [
+            "beef",
+            "chicken",
+            "steak",
+            "black_beans"
+          ]
+        },
+        {
+          "id": "cantina_chicken_burrito",
+          "name": "Cantina Chicken Burrito",
+          "price": 5.99,
+          "ingredients": [
+            "slow-roasted chicken",
+            "seasoned rice",
+            "avocado verde salsa",
+            "pico de gallo",
+            "purple cabbage",
+            "creamy jalapeño sauce",
+            "cheese"
+          ],
+          "aliases": [
+            "cantina burrito"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specialties",
+      "name": "Specialties",
+      "items": [
+        {
+          "id": "crunchwrap_supreme",
+          "name": "Crunchwrap Supreme",
+          "price": 5.69,
+          "ingredients": [
+            "beef",
+            "nacho cheese sauce",
+            "crunchy tostada shell",
+            "sour cream",
+            "lettuce",
+            "tomatoes"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "crunchwrap",
+            "crunch wrap",
+            "crunch wrap supreme"
+          ]
+        },
+        {
+          "id": "mexican_pizza",
+          "name": "Mexican Pizza",
+          "price": 5.49,
+          "ingredients": [
+            "beef",
+            "refried beans",
+            "pizza sauce",
+            "three-cheese blend",
+            "tomatoes"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "mexi pizza",
+            "mexican pizza"
+          ]
+        },
+        {
+          "id": "chicken_quesadilla",
+          "name": "Chicken Quesadilla",
+          "price": 5.99,
+          "ingredients": [
+            "chicken",
+            "three-cheese blend",
+            "creamy jalapeño sauce"
+          ],
+          "aliases": [
+            "quesadilla",
+            "chicken dilla"
+          ]
+        },
+        {
+          "id": "steak_quesadilla",
+          "name": "Steak Quesadilla",
+          "price": 6.49,
+          "ingredients": [
+            "steak",
+            "three-cheese blend",
+            "creamy jalapeño sauce"
+          ],
+          "aliases": [
+            "steak dilla"
+          ]
+        },
+        {
+          "id": "cheese_quesadilla",
+          "name": "Cheese Quesadilla",
+          "price": 4.49,
+          "ingredients": [
+            "three-cheese blend",
+            "creamy jalapeño sauce"
+          ],
+          "aliases": [
+            "cheese dilla"
+          ]
+        },
+        {
+          "id": "quesarito",
+          "name": "Quesarito",
+          "price": 5.79,
+          "ingredients": [
+            "beef",
+            "three-cheese blend",
+            "seasoned rice",
+            "chipotle sauce",
+            "sour cream"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "quesa rito",
+            "case a rito"
+          ],
+          "ask_protein": [
+            "beef",
+            "chicken",
+            "steak",
+            "black_beans"
+          ]
+        },
+        {
+          "id": "chicken_chipotle_melt",
+          "name": "Chicken Chipotle Melt",
+          "price": 1.99,
+          "ingredients": [
+            "chicken",
+            "chipotle sauce",
+            "cheddar cheese"
+          ],
+          "aliases": [
+            "chipotle melt"
+          ]
+        },
+        {
+          "id": "cheesy_roll_up",
+          "name": "Cheesy Roll Up",
+          "price": 1.29,
+          "ingredients": [
+            "three-cheese blend"
+          ],
+          "aliases": [
+            "roll up",
+            "cheese roll up"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nachos_sides",
+      "name": "Nachos & Sides",
+      "items": [
+        {
+          "id": "nachos_bellgrande",
+          "name": "Nachos BellGrande",
+          "price": 5.99,
+          "ingredients": [
+            "chips",
+            "beef",
+            "refried beans",
+            "nacho cheese sauce",
+            "sour cream",
+            "tomatoes"
+          ],
+          "protein_swap": true,
+          "aliases": [
+            "bell grande",
+            "nachos bell grande",
+            "big nachos"
+          ],
+          "ask_protein": [
+            "beef",
+            "chicken",
+            "steak",
+            "black_beans"
+          ]
+        },
+        {
+          "id": "chips_nacho_cheese",
+          "name": "Chips and Nacho Cheese Sauce",
+          "price": 1.99,
+          "ingredients": [
+            "chips",
+            "nacho cheese sauce"
+          ],
+          "aliases": [
+            "chips and cheese",
+            "chips and queso",
+            "nachos"
+          ]
+        },
+        {
+          "id": "nacho_fries",
+          "name": "Nacho Fries",
+          "price": 2.59,
+          "ingredients": [
+            "fries",
+            "nacho cheese sauce"
+          ],
+          "aliases": [
+            "fries"
+          ]
+        },
+        {
+          "id": "cheesy_fiesta_potatoes",
+          "name": "Cheesy Fiesta Potatoes",
+          "price": 2.29,
+          "ingredients": [
+            "potatoes",
+            "nacho cheese sauce",
+            "sour cream"
+          ],
+          "aliases": [
+            "fiesta potatoes",
+            "potatoes"
+          ]
+        },
+        {
+          "id": "black_beans_rice",
+          "name": "Black Beans and Rice",
+          "price": 2.49,
+          "ingredients": [
+            "black beans",
+            "seasoned rice"
+          ],
+          "aliases": [
+            "beans and rice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bowls",
+      "name": "Bowls",
+      "items": [
+        {
+          "id": "power_menu_bowl",
+          "name": "Power Menu Bowl",
+          "price": 7.49,
+          "ingredients": [
+            "chicken",
+            "seasoned rice",
+            "black beans",
+            "lettuce",
+            "guacamole",
+            "avocado ranch",
+            "pico de gallo",
+            "sour cream",
+            "cheddar cheese"
+          ],
+          "required_choices": {
+            "protein": [
+              "chicken",
+              "steak",
+              "veggie"
+            ]
+          },
+          "choice_prices": {
+            "steak": 1.0
+          },
+          "aliases": [
+            "power bowl"
+          ]
+        },
+        {
+          "id": "cantina_chicken_bowl",
+          "name": "Cantina Chicken Bowl",
+          "price": 8.49,
+          "ingredients": [
+            "slow-roasted chicken",
+            "seasoned rice",
+            "black beans",
+            "avocado verde salsa",
+            "guacamole",
+            "purple cabbage",
+            "pico de gallo",
+            "lettuce",
+            "cheese"
+          ],
+          "aliases": [
+            "cantina bowl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweets",
+      "name": "Sweets",
+      "items": [
+        {
+          "id": "cinnamon_twists",
+          "name": "Cinnamon Twists",
+          "price": 1.29,
+          "aliases": [
+            "twists",
+            "cinnamon twist"
+          ]
+        },
+        {
+          "id": "cinnabon_delights_2",
+          "name": "Cinnabon Delights 2 Pack",
+          "spoken": "two-pack of Cinnabon Delights",
+          "price": 2.49,
+          "aliases": [
+            "cinnabon delights",
+            "delights",
+            "cinnabon bites"
+          ]
+        },
+        {
+          "id": "cinnabon_delights_12",
+          "name": "Cinnabon Delights 12 Pack",
+          "spoken": "twelve-pack of Cinnabon Delights",
+          "price": 6.99,
+          "aliases": [
+            "twelve pack delights",
+            "12 pack delights"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "baja_blast",
+          "name": "Mountain Dew Baja Blast",
+          "spoken": "Baja Blast",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "baja",
+            "baja blast",
+            "blue mountain dew"
+          ]
+        },
+        {
+          "id": "pepsi",
+          "name": "Pepsi",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "coke",
+            "cola"
+          ]
+        },
+        {
+          "id": "diet_pepsi",
+          "name": "Diet Pepsi",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "diet coke",
+            "diet"
+          ]
+        },
+        {
+          "id": "mountain_dew",
+          "name": "Mountain Dew",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "dew",
+            "mtn dew"
+          ]
+        },
+        {
+          "id": "starry",
+          "name": "Starry",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "sprite",
+            "lemon lime",
+            "sierra mist"
+          ]
+        },
+        {
+          "id": "dr_pepper",
+          "name": "Dr Pepper",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "doctor pepper"
+          ]
+        },
+        {
+          "id": "brisk_mango_lemonade",
+          "name": "Brisk Mango Lemonade",
+          "price": 2.29,
+          "size_group": "drink_size",
+          "aliases": [
+            "mango lemonade",
+            "lemonade"
+          ]
+        },
+        {
+          "id": "baja_blast_freeze",
+          "name": "Mountain Dew Baja Blast Freeze",
+          "spoken": "Baja Blast Freeze",
+          "price": 3.69,
+          "aliases": [
+            "baja freeze",
+            "freeze",
+            "slushie",
+            "baja slushie"
+          ]
+        },
+        {
+          "id": "water_cup",
+          "name": "Water Cup",
+          "price": 0.0,
+          "aliases": [
+            "water",
+            "cup of water"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combos",
+      "name": "Combos & Boxes",
+      "items": [
+        {
+          "id": "luxe_cravings_box",
+          "name": "Luxe Cravings Box",
+          "price": 7.99,
+          "includes": [
+            "chalupa_supreme",
+            "beefy_5_layer",
+            "spicy_potato_soft_taco",
+            "chips_nacho_cheese"
+          ],
+          "choices": {
+            "drink": {
+              "from_category": "drinks",
+              "size": "medium",
+              "exclude": [
+                "baja_blast_freeze"
+              ]
+            }
+          },
+          "aliases": [
+            "cravings box",
+            "luxe box",
+            "box"
+          ]
+        },
+        {
+          "id": "crunchwrap_combo",
+          "name": "Crunchwrap Supreme Combo",
+          "price": 9.49,
+          "includes": [
+            "crunchwrap_supreme",
+            "crunchy_taco"
+          ],
+          "choices": {
+            "drink": {
+              "from_category": "drinks",
+              "size": "medium",
+              "exclude": [
+                "baja_blast_freeze"
+              ]
+            }
+          },
+          "aliases": [
+            "crunchwrap meal",
+            "crunchwrap combo"
+          ]
+        },
+        {
+          "id": "three_crunchy_tacos_combo",
+          "name": "3 Crunchy Tacos Combo",
+          "spoken": "three crunchy tacos combo",
+          "price": 7.99,
+          "includes": [
+            "crunchy_taco",
+            "crunchy_taco",
+            "crunchy_taco"
+          ],
+          "choices": {
+            "drink": {
+              "from_category": "drinks",
+              "size": "medium",
+              "exclude": [
+                "baja_blast_freeze"
+              ]
+            }
+          },
+          "aliases": [
+            "three taco combo",
+            "3 taco combo",
+            "taco combo"
+          ]
+        }
+      ]
+    }
+  ],
+  "greetings": [
+    "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+  ]
+}

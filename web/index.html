@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Order Taking</title>
+<style>
+  :root {
+    --bg: #f6f4fa; --panel: #ffffff; --ink: #1d1a24; --muted: #6c6578; --line: #e4dfec;
+    --accent: #6b2fd6; --accent-soft: #efe7fd; --you: #e9f3ff; --ok: #1d8a4e; --warn: #b4540c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15131a; --panel: #1f1c26; --ink: #ece8f3; --muted: #9a93a8; --line: #322d3d;
+            --accent: #a57cff; --accent-soft: #2c2340; --you: #1d2a3a; --ok: #4cc785; --warn: #f0a35a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 16px;
+          grid-template-columns: 1fr 320px; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+  header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 20px; margin: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  #chat { height: 60vh; min-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { padding: 8px 12px; border-radius: 12px; max-width: 85%; }
+  .ai { background: var(--accent-soft); align-self: flex-start; }
+  .you { background: var(--you); align-self: flex-end; }
+  .sys { color: var(--muted); font-size: 13px; align-self: center; }
+  .cut { opacity: .6; }
+  .cut::after { content: " (cut off)"; font-size: 12px; color: var(--muted); }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer;
+           background: var(--accent); color: white; font-weight: 600; }
+  button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: .5; cursor: default; }
+  .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .15s; }
+  .dot.listening { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent); }
+  .dot.thinking { background: var(--warn); }
+  .dot.speaking { background: var(--accent); }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  #lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  #lines li { display: flex; justify-content: space-between; gap: 8px; }
+  .totals { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; display: grid; gap: 4px; }
+  .totals div { display: flex; justify-content: space-between; }
+  .total { font-weight: 700; }
+  .empty { color: var(--muted); }
+  .metrics { color: var(--muted); font-size: 12px; margin-top: 10px; }
+  .done { color: var(--ok); font-weight: 600; margin-top: 10px; }
+  .controls { display: flex; gap: 8px; }
+  .dot.muted { background: var(--muted); }
+  #mic { display: inline-flex; align-items: center; gap: 6px; }
+  #mic svg { width: 16px; height: 16px; }
+  #mic.off { background: #c0392b; color: white; border-color: transparent; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AI Order Taking</h1>
+    <div class="status"><span id="dot" class="dot"></span><span id="status">Not started</span></div>
+    <div class="controls">
+      <button id="start">Start order</button>
+      <button id="mic" class="secondary" disabled title="Turn the microphone on or off (shortcut: M)" aria-pressed="true"></button>
+      <button id="reset" class="secondary" disabled>New order</button>
+      <a href="/dashboard" target="_blank" class="secondary" style="align-self:center;color:var(--muted);font-size:14px">Kitchen view ↗</a>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div id="chat"><div class="msg sys">Press <b>Start order</b>, allow the microphone, and just talk. Headphones work best.</div></div>
+  </section>
+
+  <aside class="panel">
+    <h2>Order</h2>
+    <ul id="lines"><li class="empty">Nothing yet</li></ul>
+    <div id="sauces" class="metrics"></div>
+    <div class="totals">
+      <div><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <div><span>Tax</span><span id="tax">$0.00</span></div>
+      <div id="roundRow" hidden><span>Live Más round-up</span><span id="roundUp">$0.00</span></div>
+      <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+    </div>
+    <div id="done"></div>
+    <div class="metrics" id="metrics"></div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.14.0/dist/ort.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.22/dist/bundle.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + (n || 0).toFixed(2);
+
+let ws, micVad, playCtx;
+let currentTurn = null;      // turn whose audio we should play
+let pendingAudio = null;     // header for the next binary frame
+let sources = [];            // scheduled AI audio
+let nextStart = 0;
+let paused = false;          // AI paused because the customer may be talking
+let aiBubble = null;         // chat bubble for the AI's current reply
+
+let micOn = true;            // customer can switch the mic off (the AI keeps talking, it just stops listening)
+
+function setStatus(kind, text) {
+  if (!micOn && kind === "listening") { kind = "muted"; text = "Mic off"; }
+  $("dot").className = "dot " + kind; $("status").textContent = text;
+}
+
+const MIC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
+function renderMic() {
+  const b = $("mic");
+  b.innerHTML = MIC_ICON + (micOn ? "</svg>Mic on" : '<path d="M4 4l16 16"/></svg>Mic off');
+  b.classList.toggle("off", !micOn);
+  b.setAttribute("aria-pressed", String(micOn));
+}
+function setMic(on) {
+  if (!micVad || on === micOn) return;
+  micOn = on;
+  if (on) {
+    micVad.start();
+  } else {
+    micVad.pause();
+    // If the AI was paused because it thought you were starting to talk, let it finish.
+    if (paused) { playCtx.resume(); paused = false; }
+  }
+  renderMic();
+  if (!aiSpeaking() && $("dot").className.match(/listening|muted/)) setStatus("listening", "Listening");
+}
+function aiSpeaking() { return sources.length > 0; }
+
+function addMsg(cls, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;
+  $("chat").appendChild(d);
+  $("chat").scrollTop = $("chat").scrollHeight;
+  return d;
+}
+
+// ---------- AI audio playback ----------
+function playPcm16(buf, sr) {
+  const int16 = new Int16Array(buf);
+  const f32 = new Float32Array(int16.length);
+  for (let i = 0; i < int16.length; i++) f32[i] = int16[i] / 32768;
+  const audioBuf = playCtx.createBuffer(1, f32.length, sr);
+  audioBuf.copyToChannel(f32, 0);
+  const src = playCtx.createBufferSource();
+  src.buffer = audioBuf;
+  src.connect(playCtx.destination);
+  const t = Math.max(playCtx.currentTime + 0.02, nextStart);
+  src.start(t);
+  nextStart = t + audioBuf.duration;
+  sources.push(src);
+  setStatus("speaking", "Speaking");
+  src.onended = () => {
+    sources = sources.filter((s) => s !== src);
+    if (!aiSpeaking() && !paused) setStatus("listening", "Listening");
+  };
+}
+
+function stopAudio() {
+  for (const s of sources) { try { s.onended = null; s.stop(); } catch (e) {} }
+  sources = [];
+  nextStart = 0;
+  if (playCtx.state === "suspended") playCtx.resume();
+  paused = false;
+}
+
+// ---------- server messages ----------
+function onServer(ev) {
+  if (ev.data instanceof ArrayBuffer) {
+    if (pendingAudio && pendingAudio.turn === currentTurn) playPcm16(ev.data, pendingAudio.sr);
+    pendingAudio = null;
+    return;
+  }
+  const m = JSON.parse(ev.data);
+  switch (m.type) {
+    case "turn_start":
+      currentTurn = m.turn; aiBubble = null;
+      setStatus("thinking", "Thinking");
+      break;
+    case "ai_text":
+      if (m.turn !== currentTurn) break;
+      if (!aiBubble) aiBubble = addMsg("ai", m.text);
+      else { aiBubble.textContent += " " + m.text; $("chat").scrollTop = $("chat").scrollHeight; }
+      break;
+    case "audio": pendingAudio = m; break;
+    case "user_text": addMsg("you", m.text); setStatus("thinking", "Thinking"); showMetrics({ stt_ms: m.stt_ms }); break;
+    case "ignored": if (!aiSpeaking()) setStatus("listening", "Listening"); break;
+    case "metrics": showMetrics(m); break;
+    case "order": renderOrder(m); break;
+    case "turn_done":
+      if (m.turn === currentTurn && !aiSpeaking()) setStatus("listening", "Listening");
+      break;
+    case "error": addMsg("sys", m.text); break;
+  }
+}
+
+let lastMetrics = {};
+function showMetrics(m) {
+  Object.assign(lastMetrics, m);
+  const parts = [];
+  if (lastMetrics.stt_ms != null) parts.push(`speech-to-text ${lastMetrics.stt_ms} ms`);
+  if (lastMetrics.first_audio_ms != null) parts.push(`you stopped → AI started ${lastMetrics.first_audio_ms} ms`);
+  $("metrics").textContent = parts.join(" · ");
+}
+
+function renderOrder(o) {
+  const ul = $("lines");
+  ul.innerHTML = "";
+  if (!o.lines || !o.lines.length) ul.innerHTML = '<li class="empty">Nothing yet</li>';
+  for (const l of o.lines || []) {
+    const li = document.createElement("li");
+    li.innerHTML = "<span></span><span></span>";
+    li.children[0].textContent = l.item;
+    li.children[1].textContent = money(l.price);
+    ul.appendChild(li);
+  }
+  const sauces = Object.entries(o.sauces || {}).map(([k, n]) => `${n} ${k}`).join(", ");
+  $("sauces").textContent = sauces ? "Sauces: " + sauces : "";
+  $("roundRow").hidden = !o.round_up;
+  $("roundUp").textContent = money(o.round_up);
+  $("subtotal").textContent = money(o.subtotal);
+  $("tax").textContent = money(o.tax);
+  $("total").textContent = money(o.total);
+  if (o.submitted) $("done").innerHTML = `<div class="done">Order ${o.submitted.order_number || o.submitted.order_id} sent to the kitchen</div>`;
+}
+
+// ---------- microphone + turn taking ----------
+async function start() {
+  $("start").disabled = true;
+  setStatus("", "Connecting…");
+  playCtx = playCtx || new AudioContext();
+
+  // Ask for the microphone first; only connect once we have it.
+  micVad = await vad.MicVAD.new({
+    positiveSpeechThreshold: 0.6,
+    negativeSpeechThreshold: 0.45,
+    minSpeechFrames: 3,        // ignore blips shorter than ~0.3 s
+    preSpeechPadFrames: 2,     // keep the start of the first word
+    redemptionFrames: 7,       // ~0.65 s of silence ends your turn (lower = snappier, higher = fewer cut-offs)
+    onSpeechStart: () => {
+      // Customer may be talking over the AI: pause it right away, decide once we know it's real speech.
+      if (aiSpeaking()) { playCtx.suspend(); paused = true; }
+      setStatus("listening", "Hearing you…");
+    },
+    onVADMisfire: () => {
+      // Just a noise: carry on talking.
+      if (paused) { playCtx.resume(); paused = false; setStatus(aiSpeaking() ? "speaking" : "listening", aiSpeaking() ? "Speaking" : "Listening"); }
+    },
+    onSpeechEnd: (audio) => {
+      // Real speech: drop whatever the AI was saying and send what the customer said.
+      const wasTalking = aiSpeaking() || paused;
+      stopAudio();
+      if (wasTalking && aiBubble) aiBubble.classList.add("cut");
+      currentTurn = null;
+      ws.send(JSON.stringify({ type: "interrupt" }));
+      ws.send(audio.buffer);
+      setStatus("thinking", "Thinking");
+    },
+  });
+  ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+  ws.binaryType = "arraybuffer";
+  ws.onmessage = onServer;
+  ws.onclose = () => { setStatus("", "Disconnected. Reload the page."); micVad && micVad.pause(); };
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = () => rej(new Error("can't reach the server")); });
+
+  if (micOn) micVad.start();
+  ws.send(JSON.stringify({ type: "start" }));
+  $("reset").disabled = false;
+  $("mic").disabled = false;
+}
+
+$("start").onclick = () => start().catch((e) => {
+  addMsg("sys", "Couldn't start: " + e.message + (e.name === "NotAllowedError" ? ". Allow the microphone for this page and try again." : ""));
+  setStatus("", "Not started");
+  $("start").disabled = false;
+});
+renderMic();
+$("mic").onclick = () => setMic(!micOn);
+document.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "m" && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey
+      && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) setMic(!micOn);
+});
+$("reset").onclick = () => {
+  stopAudio(); currentTurn = null;
+  $("chat").innerHTML = ""; $("done").innerHTML = ""; lastMetrics = {}; $("metrics").textContent = "";
+  ws.send(JSON.stringify({ type: "reset" }));
+  ws.send(JSON.stringify({ type: "start" }));
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.venv/
+.env
+orders/
+__pycache__/
+.pytest_cache/
+models/
+voice_selftest_reply.wav
+conversations/
+.DS_Store
+.claude/
+*.tmp

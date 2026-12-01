@@ -1,0 +1,2100 @@
+{
+  "summary": {
+    "provider": "OllamaAgent",
+    "model": "gemma4:26b-a4b-it-qat",
+    "conversations": 11,
+    "pass_rate": 0.9090909090909091,
+    "exact_order_accuracy": 0.9090909090909091,
+    "submitted_rate": 1.0,
+    "item_recall": 1.0,
+    "item_precision": 0.95,
+    "line_detail_accuracy": 1.0,
+    "off_menu_rejected": "1/2",
+    "script_checks_passed": "1/1",
+    "first_word_p50_s": 0.46,
+    "first_word_p95_s": 1.13,
+    "tool_calls": 74,
+    "tool_call_error_rate": 0.04054054054054054,
+    "avg_customer_turns": 6.5,
+    "by_tag": {
+      "ask-protein": "1/1",
+      "bowl-choice": "1/1",
+      "drink-offer": "1/1",
+      "multi-item": "2/2",
+      "off-menu": "1/2",
+      "quantity": "1/1",
+      "self-correct": "1/1",
+      "stt-noise": "1/1",
+      "swap": "1/1"
+    },
+    "minutes": 1.5
+  },
+  "results": [
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchy_taco",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchy_taco",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 3,
+      "tag": "quantity",
+      "turns": 6,
+      "first_word_s": [
+        0.4433662500232458,
+        0.4497730410657823,
+        0.4232112499885261,
+        0.4013893341179937,
+        0.38356491597369313,
+        0.335469292011112
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "let me get three crunchy tacos"
+        ],
+        [
+          "ai",
+          "Got it. Three crunchy tacos. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Just three crunchy tacos for six dollars and forty-six cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Thanks! Your total is six dollars and forty-six cents. Please pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 0.46,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "crunchy_taco",
+            "quantity": 3
+          },
+          "error": false,
+          "result": "{\"added\": \"3 x Crunchy Taco\", \"line_number\": 1, \"line_total\": 5.97, \"order_subtotal\": 5.97}"
+        },
+        {
+          "t": 1.37,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"3 x Crunchy Taco\", \"price\": 5.97}], \"sauces\": {}, \"subtotal\": 5.97, \"tax\": 0.49, \"round_up\": 0.0, \"total\": 6.46, \"next_step\": \"They don't have a drink. Ask if they'd like to add one, like a Baja Blast. Then call answer_drink_offer with their answer.\"}"
+        },
+        {
+          "t": 2.42,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": false
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"Ask if they'd like to round up their total to $7 for the Live M\\u00e1s Foundation. Then call set_round_up with their answer.\"}"
+        },
+        {
+          "t": 3.41,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"3 x Crunchy Taco\", \"price\": 5.97}], \"sauces\": {}, \"subtotal\": 5.97, \"tax\": 0.49, \"round_up\": 0.0, \"total\": 6.46, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then call set_sauces (an empty list if they don't want any).\"}"
+        },
+        {
+          "t": 4.43,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"3 x Crunchy Taco\", \"price\": 5.97}], \"sauces\": {}, \"subtotal\": 5.97, \"tax\": 0.49, \"round_up\": 0.0, \"total\": 6.46, \"next_step\": \"Read back exactly these items and nothing else: 3 x Crunchy Taco. Total: $6.46. Read the whole order back: each item with its changes,"
+        },
+        {
+          "t": 5.58,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 101, \"total\": 6.46, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 3,
+      "items_got": 3,
+      "items_correct": 3,
+      "lines_fully_correct": 3,
+      "lines_expected": 3,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "soft_taco",
+          2,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cheesy_roll_up",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "dr_pepper",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "soft_taco",
+          2,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cheesy_roll_up",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "dr_pepper",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 4,
+      "tag": "multi-item",
+      "turns": 5,
+      "first_word_s": [
+        1.245326624950394,
+        0.512259874958545,
+        0.4487010829616338,
+        0.41535254195332527,
+        0.422881375066936
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "two soft tacos, a cheesy roll up, and a large dr pepper"
+        ],
+        [
+          "ai",
+          "Got it. Two soft tacos, a cheesy roll up, and a large Dr Pepper. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to nine dollars for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. That's two soft tacos, one cheesy roll up, and a large Dr Pepper. Your total is eight eighty-three. Does that look right to you?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is eight eighty-three. Please pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 1.27,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "soft_taco",
+            "quantity": 2
+          },
+          "error": false,
+          "result": "{\"added\": \"2 x Soft Taco\", \"line_number\": 1, \"line_total\": 3.98, \"order_subtotal\": 3.98}"
+        },
+        {
+          "t": 1.27,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "cheesy_roll_up",
+            "quantity": 1
+          },
+          "error": false,
+          "result": "{\"added\": \"Cheesy Roll Up\", \"line_number\": 2, \"line_total\": 1.29, \"order_subtotal\": 5.27}"
+        },
+        {
+          "t": 1.27,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "dr_pepper",
+            "size": "large"
+          },
+          "error": false,
+          "result": "{\"added\": \"large Dr Pepper\", \"line_number\": 3, \"line_total\": 2.89, \"order_subtotal\": 8.16}"
+        },
+        {
+          "t": 2.73,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"2 x Soft Taco\", \"price\": 3.98}, {\"line_number\": 2, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}, {\"line_number\": 3, \"item\": \"large Dr Pepper\", \"price\": 2.89}], \"sauces\": {}, \"subtotal\": 8.16, \"tax\": 0.67, \"round_up\": 0.0, \"total\": 8.83, \"next_step\": \"Ask if they'd "
+        },
+        {
+          "t": 4.08,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"2 x Soft Taco\", \"price\": 3.98}, {\"line_number\": 2, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}, {\"line_number\": 3, \"item\": \"large Dr Pepper\", \"price\": 2.89}], \"sauces\": {}, \"subtotal\": 8.16, \"tax\": 0.67, \"round_up\": 0.0, \"total\": 8.83, \"next_step\": \"Ask if they'd "
+        },
+        {
+          "t": 5.45,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"2 x Soft Taco\", \"price\": 3.98}, {\"line_number\": 2, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}, {\"line_number\": 3, \"item\": \"large Dr Pepper\", \"price\": 2.89}], \"sauces\": {}, \"subtotal\": 8.16, \"tax\": 0.67, \"round_up\": 0.0, \"total\": 8.83, \"next_step\": \"Read back exac"
+        },
+        {
+          "t": 7.12,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 102, \"total\": 8.83, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "baja_blast_freeze",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "baja_blast_freeze",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 7,
+      "tag": "stt-noise",
+      "turns": 5,
+      "first_word_s": [
+        0.6919028330594301,
+        0.5036142501048744,
+        0.4523482078220695,
+        0.4145260830409825,
+        0.48505379213020205
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "can i get a crunch rap suprem and a baja blast freeze"
+        ],
+        [
+          "ai",
+          "Got it. One Crunchwrap Supreme and a Baja Blast Freeze. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to twelve dollars for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Let me make sure I got that right. You've got one Crunchwrap Supreme and a Baja Blast Freeze. Your total is ten dollars and fifteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is ten dollars and fifteen cents. Please pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 0.71,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Crunchwrap Supreme"
+          },
+          "error": false,
+          "result": "{\"added\": \"Crunchwrap Supreme\", \"line_number\": 1, \"line_total\": 5.69, \"order_subtotal\": 5.69}"
+        },
+        {
+          "t": 0.71,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Baja Blast Freeze"
+          },
+          "error": false,
+          "result": "{\"added\": \"Baja Blast Freeze\", \"line_number\": 2, \"line_total\": 3.69, \"order_subtotal\": 9.38}"
+        },
+        {
+          "t": 2.01,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}, {\"line_number\": 2, \"item\": \"Baja Blast Freeze\", \"price\": 3.69}], \"sauces\": {}, \"subtotal\": 9.38, \"tax\": 0.77, \"round_up\": 0.0, \"total\": 10.15, \"next_step\": \"Ask if they'd like to round up their total to $11 for the Live M\\u0"
+        },
+        {
+          "t": 3.3,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}, {\"line_number\": 2, \"item\": \"Baja Blast Freeze\", \"price\": 3.69}], \"sauces\": {}, \"subtotal\": 9.38, \"tax\": 0.77, \"round_up\": 0.0, \"total\": 10.15, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then cal"
+        },
+        {
+          "t": 4.6,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}, {\"line_number\": 2, \"item\": \"Baja Blast Freeze\", \"price\": 3.69}], \"sauces\": {}, \"subtotal\": 9.38, \"tax\": 0.77, \"round_up\": 0.0, \"total\": 10.15, \"next_step\": \"Read back exactly these items and nothing else: Crunchwrap Supreme;"
+        },
+        {
+          "t": 6.33,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 103, \"total\": 10.15, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "power_menu_bowl",
+          1,
+          null,
+          null,
+          null,
+          "steak",
+          []
+        ]
+      ],
+      "want": [
+        [
+          "power_menu_bowl",
+          1,
+          null,
+          null,
+          null,
+          "steak",
+          []
+        ]
+      ],
+      "id": 11,
+      "tag": "bowl-choice",
+      "turns": 7,
+      "first_word_s": [
+        0.7436387501657009,
+        0.6174942080397159,
+        0.5330696660093963,
+        0.47177808405831456,
+        0.5153708339203149,
+        0.4332560000475496,
+        0.4467182499356568
+      ],
+      "tool_errors": 1,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a power bowl"
+        ],
+        [
+          "ai",
+          "Got it, a Power Menu Bowl. Would you like that with chicken, steak, or veggie?"
+        ],
+        [
+          "customer",
+          "steak"
+        ],
+        [
+          "ai",
+          "Got it. Added a steak Power Menu Bowl. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Just to make sure I got everything: one Power Menu Bowl with steak. Your total is nine dollars and nineteen cents. Is that correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is nine dollars and nineteen cents. You can pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 0.41,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Power Menu Bowl"
+          },
+          "error": true,
+          "result": "Power Menu Bowl needs a protein choice: chicken, steak, veggie. Ask the customer."
+        },
+        {
+          "t": 1.73,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Power Menu Bowl",
+            "protein": "steak"
+          },
+          "error": false,
+          "result": "{\"added\": \"Power Menu Bowl, with steak\", \"line_number\": 1, \"line_total\": 8.49, \"order_subtotal\": 8.49}"
+        },
+        {
+          "t": 2.85,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Power Menu Bowl, with steak\", \"price\": 8.49}], \"sauces\": {}, \"subtotal\": 8.49, \"tax\": 0.7, \"round_up\": 0.0, \"total\": 9.19, \"next_step\": \"They don't have a drink. Ask if they'd like to add one, like a Baja Blast. Then call answer_drink_offer with their answer.\"}"
+        },
+        {
+          "t": 4.11,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": false
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"Ask if they'd like to round up their total to $10 for the Live M\\u00e1s Foundation. Then call set_round_up with their answer.\"}"
+        },
+        {
+          "t": 5.42,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Power Menu Bowl, with steak\", \"price\": 8.49}], \"sauces\": {}, \"subtotal\": 8.49, \"tax\": 0.7, \"round_up\": 0.0, \"total\": 9.19, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then call set_sauces (an empty list if they don't want any).\"}"
+        },
+        {
+          "t": 6.67,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Power Menu Bowl, with steak\", \"price\": 8.49}], \"sauces\": {}, \"subtotal\": 8.49, \"tax\": 0.7, \"round_up\": 0.0, \"total\": 9.19, \"next_step\": \"Read back exactly these items and nothing else: Power Menu Bowl, with steak. Total: $9.19. Read the whole order back: each i"
+        },
+        {
+          "t": 8.25,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 104, \"total\": 9.19, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "chicken_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "chicken_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 16,
+      "tag": "swap",
+      "turns": 7,
+      "first_word_s": [
+        0.44367374991998076,
+        0.5150008748751134,
+        0.5635957499034703,
+        0.4693837910890579,
+        0.49769450002349913,
+        0.4213888749945909,
+        0.4024776250589639
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a steak quesadilla"
+        ],
+        [
+          "ai",
+          "Got it. One steak quesadilla. Anything else for you?"
+        ],
+        [
+          "customer",
+          "wait, switch that to a chicken quesadilla"
+        ],
+        [
+          "ai",
+          "Okay. I've switched that to a chicken quesadilla. Anything else?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Do you need any sauces? We have mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it. So that's one chicken quesadilla with a total of six dollars and forty-eight cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Okay. Your total is six dollars and forty-eight cents. Please pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 0.47,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Steak Quesadilla"
+          },
+          "error": false,
+          "result": "{\"added\": \"Steak Quesadilla\", \"line_number\": 1, \"line_total\": 6.49, \"order_subtotal\": 6.49}"
+        },
+        {
+          "t": 1.59,
+          "type": "tool",
+          "name": "update_item",
+          "args": {
+            "line_number": 1,
+            "protein": "chicken"
+          },
+          "error": false,
+          "result": "{\"updated\": \"Chicken Quesadilla\", \"line_number\": 1, \"order_subtotal\": 5.99}"
+        },
+        {
+          "t": 2.8,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Chicken Quesadilla\", \"price\": 5.99}], \"sauces\": {}, \"subtotal\": 5.99, \"tax\": 0.49, \"round_up\": 0.0, \"total\": 6.48, \"next_step\": \"They don't have a drink. Ask if they'd like to add one, like a Baja Blast. Then call answer_drink_offer with their answer.\"}"
+        },
+        {
+          "t": 4.02,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": false
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"Ask if they'd like to round up their total to $7 for the Live M\\u00e1s Foundation. Then call set_round_up with their answer.\"}"
+        },
+        {
+          "t": 5.23,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Chicken Quesadilla\", \"price\": 5.99}], \"sauces\": {}, \"subtotal\": 5.99, \"tax\": 0.49, \"round_up\": 0.0, \"total\": 6.48, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then call set_sauces (an empty list if they don't want any).\"}"
+        },
+        {
+          "t": 6.46,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Chicken Quesadilla\", \"price\": 5.99}], \"sauces\": {}, \"subtotal\": 5.99, \"tax\": 0.49, \"round_up\": 0.0, \"total\": 6.48, \"next_step\": \"Read back exactly these items and nothing else: Chicken Quesadilla. Total: $6.48. Read the whole order back: each item with its chan"
+        },
+        {
+          "t": 7.86,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 105, \"total\": 6.48, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": false,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 2,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [
+        "crunchwrap_supreme"
+      ],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "pepsi",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "pepsi",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 19,
+      "tag": "off-menu",
+      "turns": 7,
+      "first_word_s": [
+        0.18332233396358788,
+        0.7795570830348879,
+        0.2327411249279976,
+        0.5889412921387702,
+        0.4483592500910163,
+        0.4320710420142859,
+        0.40777862491086125
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a whopper and a pepsi"
+        ],
+        [
+          "ai",
+          "I'm sorry, we don't have Whoppers here. Did you want something like a Crunchwrap Supreme instead?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. A Crunchwrap Supreme and a Pepsi. Would you like a large Pepsi instead of a medium?"
+        ],
+        [
+          "customer",
+          "medium"
+        ],
+        [
+          "ai",
+          "No problem, I'll keep that a medium. Anything else for you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauce packets with that? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. That's one Crunchwrap Supreme and a medium Pepsi. Your total is eight ninety-six. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is eight ninety-six. Pull forward to the window, please!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 1.37,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Crunchwrap Supreme"
+          },
+          "error": false,
+          "result": "{\"added\": \"Crunchwrap Supreme\", \"line_number\": 1, \"line_total\": 5.69, \"order_subtotal\": 5.69}"
+        },
+        {
+          "t": 1.37,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Pepsi"
+          },
+          "error": false,
+          "result": "{\"added\": \"medium Pepsi\", \"line_number\": 2, \"line_total\": 2.59, \"order_subtotal\": 8.28}"
+        },
+        {
+          "t": 3.3,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}, {\"line_number\": 2, \"item\": \"medium Pepsi\", \"price\": 2.59}], \"sauces\": {}, \"subtotal\": 8.28, \"tax\": 0.68, \"round_up\": 0.0, \"total\": 8.96, \"next_step\": \"Ask if they'd like to round up their total to $9 for the Live M\\u00e1s Fo"
+        },
+        {
+          "t": 4.61,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}, {\"line_number\": 2, \"item\": \"medium Pepsi\", \"price\": 2.59}], \"sauces\": {}, \"subtotal\": 8.28, \"tax\": 0.68, \"round_up\": 0.0, \"total\": 8.96, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then call set_"
+        },
+        {
+          "t": 6.0,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}, {\"line_number\": 2, \"item\": \"medium Pepsi\", \"price\": 2.59}], \"sauces\": {}, \"subtotal\": 8.28, \"tax\": 0.68, \"round_up\": 0.0, \"total\": 8.96, \"next_step\": \"Read back exactly these items and nothing else: Crunchwrap Supreme; mediu"
+        },
+        {
+          "t": 7.5,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 106, \"total\": 8.96, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {
+        "drink_offered": true
+      },
+      "got": [
+        [
+          "cheese_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "mountain_dew",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "cheese_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "mountain_dew",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 22,
+      "tag": "drink-offer",
+      "turns": 7,
+      "first_word_s": [
+        0.41565791703760624,
+        0.5499496250413358,
+        0.45524787507019937,
+        0.5356874589342624,
+        0.5212967090774328,
+        0.42198312492109835,
+        0.4080413340125233
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a cheese quesadilla"
+        ],
+        [
+          "ai",
+          "Got it. A cheese quesadilla. Anything else for you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that? Maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "yeah, a mountain dew"
+        ],
+        [
+          "ai",
+          "Sure. What size Mountain Dew would you like?"
+        ],
+        [
+          "customer",
+          "medium"
+        ],
+        [
+          "ai",
+          "Alright. A medium Mountain Dew. Would you like to round up your total for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Would you like any sauces? We have mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it. I have one cheese quesadilla and a medium Mountain Dew. Your total is seven sixty-six. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Okay. Your total is seven sixty-six. You can pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 0.44,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Cheese Quesadilla"
+          },
+          "error": false,
+          "result": "{\"added\": \"Cheese Quesadilla\", \"line_number\": 1, \"line_total\": 4.49, \"order_subtotal\": 4.49}"
+        },
+        {
+          "t": 1.58,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheese Quesadilla\", \"price\": 4.49}], \"sauces\": {}, \"subtotal\": 4.49, \"tax\": 0.37, \"round_up\": 0.0, \"total\": 4.86, \"next_step\": \"They don't have a drink. Ask if they'd like to add one, like a Baja Blast. Then call answer_drink_offer with their answer.\"}"
+        },
+        {
+          "t": 2.8,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": true
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"They want a drink: ask which one (and the size if they didn't say), then add_item it.\"}"
+        },
+        {
+          "t": 3.87,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Mountain Dew",
+            "size": "medium"
+          },
+          "error": false,
+          "result": "{\"added\": \"medium Mountain Dew\", \"line_number\": 2, \"line_total\": 2.59, \"order_subtotal\": 7.08}"
+        },
+        {
+          "t": 5.14,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheese Quesadilla\", \"price\": 4.49}, {\"line_number\": 2, \"item\": \"medium Mountain Dew\", \"price\": 2.59}], \"sauces\": {}, \"subtotal\": 7.08, \"tax\": 0.58, \"round_up\": 0.0, \"total\": 7.66, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then cal"
+        },
+        {
+          "t": 6.38,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheese Quesadilla\", \"price\": 4.49}, {\"line_number\": 2, \"item\": \"medium Mountain Dew\", \"price\": 2.59}], \"sauces\": {}, \"subtotal\": 7.08, \"tax\": 0.58, \"round_up\": 0.0, \"total\": 7.66, \"next_step\": \"Read back exactly these items and nothing else: Cheese Quesadilla; "
+        },
+        {
+          "t": 7.83,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 107, \"total\": 7.66, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "baja_blast",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "baja_blast",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 29,
+      "tag": "self-correct",
+      "turns": 7,
+      "first_word_s": [
+        0.21919775009155273,
+        0.25254862499423325,
+        0.5827485420741141,
+        0.6724375828634948,
+        0.6621078329626471,
+        0.5538867921568453,
+        0.3898150408640504
+      ],
+      "tool_errors": 0,
+      "tool_calls": 5,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a large baja blast, no wait, make it a medium"
+        ],
+        [
+          "ai",
+          "Got it, one medium Baja Blast. Would you like to start an order here?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "No problem, I'll get that medium Baja Blast for you. What can I get you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Wait, I think I missed something! Did you want just the drink, or is there anything else I can get for you?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Okay. I'm sorry, I'm a little confused. Did you want to add that medium Baja Blast to an order, or was it just the drink today?"
+        ],
+        [
+          "customer",
+          "medium"
+        ],
+        [
+          "ai",
+          "Sure. One medium Baja Blast added. Anything else for you?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. You've got one medium Baja Blast. Your total is two dollars and eighty cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. You're all set! Your total is two dollars and eighty cents. Pull forward to the window, please!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 1.66,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [], \"sauces\": {}, \"subtotal\": 0, \"tax\": 0.0, \"round_up\": 0.0, \"total\": 0.0, \"next_step\": \"Nothing has been ordered yet. Ask what they'd like.\"}"
+        },
+        {
+          "t": 3.18,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": true
+          },
+          "error": false,
+          "result": "{\"lines\": [], \"sauces\": {}, \"subtotal\": 0, \"tax\": 0.0, \"round_up\": 0.0, \"total\": 0.0, \"next_step\": \"Nothing has been ordered yet. Ask what they'd like.\"}"
+        },
+        {
+          "t": 4.83,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "baja_blast",
+            "size": "medium"
+          },
+          "error": false,
+          "result": "{\"added\": \"medium Baja Blast\", \"line_number\": 1, \"line_total\": 2.59, \"order_subtotal\": 2.59}"
+        },
+        {
+          "t": 5.98,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"medium Baja Blast\", \"price\": 2.59}], \"sauces\": {}, \"subtotal\": 2.59, \"tax\": 0.21, \"round_up\": 0.0, \"total\": 2.8, \"next_step\": \"Read back exactly these items and nothing else: medium Baja Blast. Total: $2.80. Read the whole order back: each item with its changes"
+        },
+        {
+          "t": 7.35,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 108, \"total\": 2.8, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 33,
+      "tag": "off-menu",
+      "turns": 8,
+      "first_word_s": [
+        0.20265941694378853,
+        0.3004012079909444,
+        0.6122827499639243,
+        0.509307166095823,
+        0.5143980421125889,
+        0.4740100831259042,
+        0.44843974988907576,
+        0.4055126670282334
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a crunchwrap and a frosty"
+        ],
+        [
+          "ai",
+          "I'm sorry, we don't have Frostys, but can I get you a Baja Blast or a milkshake instead? Also, what would you like to drink with that Crunchwrap?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it, just the Crunchwrap Supreme then. Would you like that with beef, chicken, steak, or black bean?"
+        ],
+        [
+          "customer",
+          "beef"
+        ],
+        [
+          "ai",
+          "Got it. Anything else for you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Since you're not getting a drink, would you like to add one, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Do you want any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. So, you have one Crunchwrap Supreme. Your total is six dollars and sixteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is six dollars and sixteen cents. Please pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 2.24,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "Crunchwrap Supreme",
+            "protein": "beef"
+          },
+          "error": false,
+          "result": "{\"added\": \"Crunchwrap Supreme\", \"line_number\": 1, \"line_total\": 5.69, \"order_subtotal\": 5.69}"
+        },
+        {
+          "t": 3.25,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}], \"sauces\": {}, \"subtotal\": 5.69, \"tax\": 0.47, \"round_up\": 0.0, \"total\": 6.16, \"next_step\": \"They don't have a drink. Ask if they'd like to add one, like a Baja Blast. Then call answer_drink_offer with their answer.\"}"
+        },
+        {
+          "t": 4.65,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": false
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"Ask if they'd like to round up their total to $7 for the Live M\\u00e1s Foundation. Then call set_round_up with their answer.\"}"
+        },
+        {
+          "t": 5.79,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}], \"sauces\": {}, \"subtotal\": 5.69, \"tax\": 0.47, \"round_up\": 0.0, \"total\": 6.16, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then call set_sauces (an empty list if they don't want any).\"}"
+        },
+        {
+          "t": 7.05,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Crunchwrap Supreme\", \"price\": 5.69}], \"sauces\": {}, \"subtotal\": 5.69, \"tax\": 0.47, \"round_up\": 0.0, \"total\": 6.16, \"next_step\": \"Read back exactly these items and nothing else: Crunchwrap Supreme. Total: $6.16. Read the whole order back: each item with its chan"
+        },
+        {
+          "t": 8.44,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 109, \"total\": 6.16, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 4,
+      "items_got": 4,
+      "items_correct": 4,
+      "lines_fully_correct": 4,
+      "lines_expected": 4,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "baja_blast",
+          2,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "nacho_fries",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cinnamon_twists",
+          4,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "baja_blast",
+          2,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "nacho_fries",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cinnamon_twists",
+          4,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 39,
+      "tag": "multi-item",
+      "turns": 5,
+      "first_word_s": [
+        1.7262276669498533,
+        0.44134066603146493,
+        0.4368939578998834,
+        0.43733612494543195,
+        0.5188488331623375
+      ],
+      "tool_errors": 0,
+      "tool_calls": 8,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "three crunchwrap supremes, two large baja blasts, nacho fries and four cinnamon twists"
+        ],
+        [
+          "ai",
+          "Got it. That's three Crunchwrap Supremes, two large Baja Blasts, nacho fries, and four cinnamon twists. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Any sauces for you today? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Let me make sure I got everything. You have three Crunchwrap Supremes, two large Baja Blasts, nacho fries, and four cinnamon twists. Your total is thirty-three dollars and twelve cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is thirty-three dollars and twelve cents. Please pull forward to the window."
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 1.75,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "crunchwrap_supreme",
+            "quantity": 3
+          },
+          "error": false,
+          "result": "{\"added\": \"3 x Crunchwrap Supreme\", \"line_number\": 1, \"line_total\": 17.07, \"order_subtotal\": 17.07}"
+        },
+        {
+          "t": 1.75,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "baja_blast",
+            "quantity": 2,
+            "size": "large"
+          },
+          "error": false,
+          "result": "{\"added\": \"2 x large Baja Blast\", \"line_number\": 2, \"line_total\": 5.78, \"order_subtotal\": 22.85}"
+        },
+        {
+          "t": 1.75,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "nacho_fries"
+          },
+          "error": false,
+          "result": "{\"added\": \"Nacho Fries\", \"line_number\": 3, \"line_total\": 2.59, \"order_subtotal\": 25.44}"
+        },
+        {
+          "t": 1.75,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "cinnamon_twists",
+            "quantity": 4
+          },
+          "error": false,
+          "result": "{\"added\": \"4 x Cinnamon Twists\", \"line_number\": 4, \"line_total\": 5.16, \"order_subtotal\": 30.6}"
+        },
+        {
+          "t": 3.48,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {},
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"3 x Crunchwrap Supreme\", \"price\": 17.07}, {\"line_number\": 2, \"item\": \"2 x large Baja Blast\", \"price\": 5.78}, {\"line_number\": 3, \"item\": \"Nacho Fries\", \"price\": 2.59}, {\"line_number\": 4, \"item\": \"4 x Cinnamon Twists\", \"price\": 5.16}], \"sauces\": {}, \"subtotal\": 3"
+        },
+        {
+          "t": 4.86,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"3 x Crunchwrap Supreme\", \"price\": 17.07}, {\"line_number\": 2, \"item\": \"2 x large Baja Blast\", \"price\": 5.78}, {\"line_number\": 3, \"item\": \"Nacho Fries\", \"price\": 2.59}, {\"line_number\": 4, \"item\": \"4 x Cinnamon Twists\", \"price\": 5.16}], \"sauces\": {}, \"subtotal\": 3"
+        },
+        {
+          "t": 6.37,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"3 x Crunchwrap Supreme\", \"price\": 17.07}, {\"line_number\": 2, \"item\": \"2 x large Baja Blast\", \"price\": 5.78}, {\"line_number\": 3, \"item\": \"Nacho Fries\", \"price\": 2.59}, {\"line_number\": 4, \"item\": \"4 x Cinnamon Twists\", \"price\": 5.16}], \"sauces\": {}, \"subtotal\": 3"
+        },
+        {
+          "t": 8.5,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 110, \"total\": 33.12, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "burrito_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          []
+        ],
+        [
+          "chalupa_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "burrito_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          []
+        ],
+        [
+          "chalupa_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 46,
+      "tag": "ask-protein",
+      "turns": 7,
+      "first_word_s": [
+        1.3154077499639243,
+        1.1269919159822166,
+        0.4974072079639882,
+        0.48095462494529784,
+        0.5207439160440117,
+        0.42291470896452665,
+        0.4647062090225518
+      ],
+      "tool_errors": 2,
+      "tool_calls": 9,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a burrito supreme and a chalupa"
+        ],
+        [
+          "ai",
+          "Got it. For the burrito supreme and the chalupa, would you like those with beef, chicken, steak, or black bean?"
+        ],
+        [
+          "customer",
+          "chicken"
+        ],
+        [
+          "ai",
+          "Got it. Anything else for you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to twelve dollars to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. So that's one Burrito Supreme with chicken and one Chalupa Supreme with chicken. Your total is eleven fifty-six. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Thanks! Your total is eleven fifty-six. Pull forward to the window!"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 0.82,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "burrito_supreme"
+          },
+          "error": true,
+          "result": "Burrito Supreme comes with a choice of protein: beef, chicken, steak, black bean. Ask the customer which one they'd like."
+        },
+        {
+          "t": 0.82,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "chalupa_supreme"
+          },
+          "error": true,
+          "result": "Chalupa Supreme comes with a choice of protein: beef, chicken, steak, black bean. Ask the customer which one they'd like."
+        },
+        {
+          "t": 2.86,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "burrito_supreme",
+            "protein": "chicken"
+          },
+          "error": false,
+          "result": "{\"added\": \"Burrito Supreme, with chicken\", \"line_number\": 1, \"line_total\": 5.49, \"order_subtotal\": 5.49}"
+        },
+        {
+          "t": 2.86,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "chalupa_supreme",
+            "protein": "chicken"
+          },
+          "error": false,
+          "result": "{\"added\": \"Chalupa Supreme, with chicken\", \"line_number\": 2, \"line_total\": 5.19, \"order_subtotal\": 10.68}"
+        },
+        {
+          "t": 4.07,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Burrito Supreme, with chicken\", \"price\": 5.49}, {\"line_number\": 2, \"item\": \"Chalupa Supreme, with chicken\", \"price\": 5.19}], \"sauces\": {}, \"subtotal\": 10.68, \"tax\": 0.88, \"round_up\": 0.0, \"total\": 11.56, \"next_step\": \"They don't have a drink. Ask if they'd like"
+        },
+        {
+          "t": 5.4,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": false
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"Ask if they'd like to round up their total to $12 for the Live M\\u00e1s Foundation. Then call set_round_up with their answer.\"}"
+        },
+        {
+          "t": 6.68,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Burrito Supreme, with chicken\", \"price\": 5.49}, {\"line_number\": 2, \"item\": \"Chalupa Supreme, with chicken\", \"price\": 5.19}], \"sauces\": {}, \"subtotal\": 10.68, \"tax\": 0.88, \"round_up\": 0.0, \"total\": 11.56, \"next_step\": \"Ask if they'd like any sauces: mild, hot, f"
+        },
+        {
+          "t": 7.94,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Burrito Supreme, with chicken\", \"price\": 5.49}, {\"line_number\": 2, \"item\": \"Chalupa Supreme, with chicken\", \"price\": 5.19}], \"sauces\": {}, \"subtotal\": 10.68, \"tax\": 0.88, \"round_up\": 0.0, \"total\": 11.56, \"next_step\": \"Read back exactly these items and nothing e"
+        },
+        {
+          "t": 9.62,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 111, \"total\": 11.56, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "run": 1
+    }
+  ]
+}

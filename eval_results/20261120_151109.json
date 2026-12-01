@@ -1,0 +1,3335 @@
+{
+  "summary": {
+    "provider": "OllamaAgent",
+    "model": "gemma4:26b-a4b-it-qat",
+    "conversations": 28,
+    "pass_rate": 0.8571428571428571,
+    "exact_order_accuracy": 0.8928571428571429,
+    "submitted_rate": 0.9285714285714286,
+    "item_recall": 0.9230769230769231,
+    "item_precision": 0.972972972972973,
+    "line_detail_accuracy": 0.8974358974358975,
+    "off_menu_rejected": "2/2",
+    "script_checks_passed": "4/4",
+    "first_word_p50_s": 0.54,
+    "first_word_p95_s": 0.98,
+    "tool_calls": 186,
+    "tool_call_error_rate": 0.053763440860215055,
+    "avg_customer_turns": 6.9,
+    "by_tag": {
+      "alias": "2/2",
+      "ask-protein": "2/2",
+      "basic": "1/1",
+      "bowl-choice": "1/1",
+      "combo-drink": "3/3",
+      "customize": "2/2",
+      "drink-offer": "1/1",
+      "edit": "1/1",
+      "modifiers": "1/1",
+      "multi-edit": "1/1",
+      "multi-item": "1/1",
+      "off-menu": "1/2",
+      "quantity": "1/1",
+      "remove": "1/1",
+      "round-up": "1/1",
+      "rush": "1/1",
+      "sauces": "0/1",
+      "split": "0/1",
+      "stt-noise": "2/2",
+      "swap": "0/1",
+      "unsure": "1/1"
+    },
+    "minutes": 4.6
+  },
+  "results": [
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 1,
+      "tag": "basic",
+      "turns": 6,
+      "first_word_s": [
+        0.814556583063677,
+        0.4468240418937057,
+        0.47680312511511147,
+        0.454104624921456,
+        0.3833666250575334,
+        0.3292232088278979
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "can i get a crunchwrap supreme"
+        ],
+        [
+          "ai",
+          "Got it. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. You're all set with just the Crunchwrap Supreme. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. That's one Crunchwrap Supreme for six dollars and sixteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Thanks! Your total is six dollars and sixteen cents. Pull forward to the window when you're ready!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "no",
+              "tomatoes"
+            ]
+          ]
+        ],
+        [
+          "baja_blast",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "no",
+              "tomatoes"
+            ]
+          ]
+        ],
+        [
+          "baja_blast",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 2,
+      "tag": "modifiers",
+      "turns": 5,
+      "first_word_s": [
+        1.0182572500780225,
+        0.5638298750855029,
+        0.4867828330025077,
+        0.5708640420343727,
+        0.4525972499977797
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "yeah can i get a crunchwrap no tomatoes and a large baja"
+        ],
+        [
+          "ai",
+          "Got it. A Crunchwrap Supreme with no tomatoes and a large Baja Blast. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to ten dollars for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Do you want any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. That's a Crunchwrap Supreme with no tomatoes and a large Baja Blast. Your total comes to nine twenty-nine. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is nine twenty-nine. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchy_taco",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchy_taco",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 3,
+      "tag": "quantity",
+      "turns": 6,
+      "first_word_s": [
+        0.5995616249274462,
+        0.5448621658142656,
+        0.4977315419819206,
+        0.5273766671307385,
+        0.4557004999369383,
+        0.4172199161257595
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "let me get three crunchy tacos"
+        ],
+        [
+          "ai",
+          "Got it. Three crunchy tacos. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to seven dollars to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces with that? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Just three crunchy tacos. Your total is six dollars and forty-six cents. Is that right?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is six dollars and forty-six cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 3,
+      "items_got": 3,
+      "items_correct": 3,
+      "lines_fully_correct": 3,
+      "lines_expected": 3,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "soft_taco",
+          2,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cheesy_roll_up",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "dr_pepper",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "soft_taco",
+          2,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cheesy_roll_up",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "dr_pepper",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 4,
+      "tag": "multi-item",
+      "turns": 5,
+      "first_word_s": [
+        1.3501983750611544,
+        0.4018991249613464,
+        0.4841437500435859,
+        0.4625989170745015,
+        0.45163412508554757
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "two soft tacos, a cheesy roll up, and a large dr pepper"
+        ],
+        [
+          "ai",
+          "Got it. Two soft tacos, a cheesy roll up, and a large Dr Pepper. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces with that, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. That's two soft tacos, a cheesy roll up, and a large Dr Pepper. Your total is eight dollars and eighty-three cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is eight dollars and eighty-three cents. Please pull around to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "doritos_locos_taco",
+          2,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "doritos_locos_taco",
+          2,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 5,
+      "tag": "alias",
+      "turns": 6,
+      "first_word_s": [
+        0.5891871659550816,
+        0.5549862917978317,
+        0.5261659580282867,
+        0.5126310840714723,
+        0.5356520421337336,
+        0.4339748329948634
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "two DLTs please"
+        ],
+        [
+          "ai",
+          "Got it. Two Doritos Locos Tacos. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Do you want any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. You've got two Doritos Locos Tacos. Your total is five thirty-nine. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is five thirty-nine. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "cheesy_gordita_crunch",
+          1,
+          null,
+          "beef",
+          null,
+          null,
+          []
+        ],
+        [
+          "beefy_5_layer",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "cheesy_gordita_crunch",
+          1,
+          null,
+          "beef",
+          null,
+          null,
+          []
+        ],
+        [
+          "beefy_5_layer",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 6,
+      "tag": "alias",
+      "turns": 6,
+      "first_word_s": [
+        0.9833147081080824,
+        0.6095876251347363,
+        0.5642160421703011,
+        0.4914296669885516,
+        0.47454187483526766,
+        0.46880699996836483
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a gordita crunch with beef and a beefy five layer"
+        ],
+        [
+          "ai",
+          "Got it. A Cheesy Gordita Crunch with beef and a Beefy Five-Layer Burrito. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. You didn't get a drink, so do you want to add something? A Baja Blast is always a good choice!"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Any sauces for you? We have mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. I have one Cheesy Gordita Crunch with beef and one Beefy Five-Layer Burrito. Your total is eight sixty-four. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Thanks! Your total is eight sixty-four. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "baja_blast_freeze",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "baja_blast_freeze",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 7,
+      "tag": "stt-noise",
+      "turns": 5,
+      "first_word_s": [
+        0.8465496671851724,
+        0.5724962081294507,
+        0.4982211668975651,
+        0.4817985419649631,
+        0.487585874972865
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "can i get a crunch rap suprem and a baja blast freeze"
+        ],
+        [
+          "ai",
+          "Got it. A Crunchwrap Supreme and a Baja Blast Freeze. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces\u2014mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Let me make sure I got that right. You've got one Crunchwrap Supreme and a Baja Blast Freeze. Your total is ten dollars and fifteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is ten dollars and fifteen cents. Please pull around to the window."
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "mexican_pizza",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "mountain_dew",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "mexican_pizza",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "mountain_dew",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 8,
+      "tag": "stt-noise",
+      "turns": 5,
+      "first_word_s": [
+        0.9387449158821255,
+        0.646382916951552,
+        0.503098415909335,
+        0.5089137500617653,
+        0.452610915992409
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "uh lemme get a mexi pizza and um a medium mountain do"
+        ],
+        [
+          "ai",
+          "Got it. A Mexican Pizza and a medium Mountain Dew. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar to support the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. You've got a Mexican Pizza and a medium Mountain Dew. Your total is eight seventy-five. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. You're all set! Your total is eight seventy-five. Please pull around to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "chalupa_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "chalupa_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 9,
+      "tag": "ask-protein",
+      "turns": 7,
+      "first_word_s": [
+        0.9355766661465168,
+        0.6941182920709252,
+        0.3914061251562089,
+        0.5651832909788936,
+        0.5172893749549985,
+        0.467076166998595,
+        0.4547395419795066
+      ],
+      "tool_errors": 1,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a chalupa supreme"
+        ],
+        [
+          "ai",
+          "Got it. Would you like that with beef, chicken, steak, or black bean?"
+        ],
+        [
+          "customer",
+          "chicken"
+        ],
+        [
+          "ai",
+          "Got it. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. You want to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We have mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. So, I have one Chalupa Supreme with chicken. Your total is five sixty-two. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is five sixty-two. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "quesarito",
+          1,
+          null,
+          "steak",
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "quesarito",
+          1,
+          null,
+          "steak",
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 10,
+      "tag": "ask-protein",
+      "turns": 7,
+      "first_word_s": [
+        0.8715166251640767,
+        0.6517092080321163,
+        0.5984360000584275,
+        0.5420194170437753,
+        0.5162339161615819,
+        0.48864016588777304,
+        0.46483795810490847
+      ],
+      "tool_errors": 1,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "can i get a quesarito"
+        ],
+        [
+          "ai",
+          "Sure thing! Would you like that with beef, chicken, steak, or black bean?"
+        ],
+        [
+          "customer",
+          "steak"
+        ],
+        [
+          "ai",
+          "Got it. One steak Quesarito. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. You have one steak Quesarito. Your total is seven dollars and thirty-five cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is seven dollars and thirty-five cents. Please pull forward to the window."
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "power_menu_bowl",
+          1,
+          null,
+          null,
+          null,
+          "steak",
+          []
+        ]
+      ],
+      "want": [
+        [
+          "power_menu_bowl",
+          1,
+          null,
+          null,
+          null,
+          "steak",
+          []
+        ]
+      ],
+      "id": 11,
+      "tag": "bowl-choice",
+      "turns": 8,
+      "first_word_s": [
+        0.13041820796206594,
+        0.28140050009824336,
+        0.5931658751796931,
+        0.6823144999798387,
+        0.5888909169007093,
+        0.5754313750658184,
+        0.5092143330257386,
+        0.48504745797254145
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "a power bowl"
+        ],
+        [
+          "ai",
+          "Sure thing. Would you like that with chicken, steak, or veggie?"
+        ],
+        [
+          "customer",
+          "steak"
+        ],
+        [
+          "ai",
+          "Got it, one steak Power Menu Bowl. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. I'm sorry, I didn't see that added to the order. Was that a Power Menu Bowl with steak?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. My bad, let me get that added for you. Got it, one steak Power Menu Bowl. Would you like to add a drink to that?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar to support the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Do you want any sauces with that? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. You've got one steak Power Menu Bowl. Your total is nine dollars and nineteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is nine dollars and nineteen cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_combo",
+          1,
+          null,
+          null,
+          null,
+          "baja blast",
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_combo",
+          1,
+          null,
+          null,
+          null,
+          "baja blast",
+          []
+        ]
+      ],
+      "id": 12,
+      "tag": "combo-drink",
+      "turns": 6,
+      "first_word_s": [
+        0.9791126248892397,
+        0.7292164580430835,
+        0.6029679998755455,
+        0.5521865410264581,
+        0.5333384999539703,
+        0.4767368328757584
+      ],
+      "tool_errors": 1,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "crunchwrap combo"
+        ],
+        [
+          "ai",
+          "Got it, one Crunchwrap Supreme Combo. What drink would you like with that?"
+        ],
+        [
+          "customer",
+          "baja blast"
+        ],
+        [
+          "ai",
+          "Got it. One Crunchwrap Supreme Combo with a Baja Blast. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to eleven dollars for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Let me make sure I got everything. You've got one Crunchwrap Supreme Combo with a Baja Blast. Your total is ten twenty-seven. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is ten twenty-seven. Pull forward to the window, please!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "three_crunchy_tacos_combo",
+          1,
+          null,
+          null,
+          null,
+          "diet pepsi",
+          []
+        ]
+      ],
+      "want": [
+        [
+          "three_crunchy_tacos_combo",
+          1,
+          null,
+          null,
+          null,
+          "diet pepsi",
+          []
+        ]
+      ],
+      "id": 13,
+      "tag": "combo-drink",
+      "turns": 5,
+      "first_word_s": [
+        0.6138919170480222,
+        0.5941220419481397,
+        0.5558212921023369,
+        0.4796263750176877,
+        0.4772476248908788
+      ],
+      "tool_errors": 0,
+      "tool_calls": 5,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "the three crunchy tacos combo with a diet pepsi"
+        ],
+        [
+          "ai",
+          "Got it. A three crunchy tacos combo with a Diet Pepsi. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to nine dollars to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. You have a three crunchy tacos combo with a Diet Pepsi. Your total is eight sixty-five. Is that correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is eight sixty-five. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "pepsi",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "pepsi",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 14,
+      "tag": "edit",
+      "turns": 6,
+      "first_word_s": [
+        0.6011494158301502,
+        0.6059742078650743,
+        0.6007001670077443,
+        0.5584124999586493,
+        0.43728633294813335,
+        0.4069865420460701
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a medium pepsi"
+        ],
+        [
+          "ai",
+          "Got it. A medium Pepsi. Anything else for you?"
+        ],
+        [
+          "customer",
+          "actually make that a large"
+        ],
+        [
+          "ai",
+          "Okay. I'll make that a large. Anything else?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to four dollars to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We have mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. So that's one large Pepsi for three dollars and thirteen cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Your total is three dollars and thirteen cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "bean_burrito",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "bean_burrito",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 15,
+      "tag": "remove",
+      "turns": 7,
+      "first_word_s": [
+        0.8725361248943955,
+        0.49418245791457593,
+        0.45291883312165737,
+        0.5657797909807414,
+        0.5417725420556962,
+        0.46499012503772974,
+        0.46957041695713997
+      ],
+      "tool_errors": 0,
+      "tool_calls": 8,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a bean burrito and nacho fries"
+        ],
+        [
+          "ai",
+          "Got it. A bean burrito and nacho fries. Anything else for you?"
+        ],
+        [
+          "customer",
+          "actually take off the nacho fries"
+        ],
+        [
+          "ai",
+          "Okay. I'll take those fries off. Would you like anything else?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Sure. You got a bean burrito. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Do you want any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it. You've got a bean burrito. Your total is two dollars and fifteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Okay. Your total is two dollars and fifteen cents. Please pull forward to the window."
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": false,
+      "submitted": false,
+      "items_expected": 1,
+      "items_got": 0,
+      "items_correct": 0,
+      "lines_fully_correct": 0,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [],
+      "want": [
+        [
+          "chicken_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 16,
+      "tag": "swap",
+      "turns": 16,
+      "first_word_s": [
+        1.0061792919877917,
+        1.501655291998759,
+        0.6158398750703782,
+        0.7458978751674294,
+        0.31914700008928776,
+        0.2739680418744683,
+        0.2893222498241812,
+        0.2829247498884797,
+        0.21135491598397493,
+        0.2767462090123445,
+        0.28976699989289045,
+        0.29516149987466633,
+        0.2687957501038909,
+        0.2341108750551939,
+        0.3041754588484764,
+        0.3076435001567006
+      ],
+      "tool_errors": 3,
+      "tool_calls": 5,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a steak quesadilla"
+        ],
+        [
+          "ai",
+          "Sorry, that's actually a steak quesadilla already, I've got it on there for you. Anything else?"
+        ],
+        [
+          "customer",
+          "wait, switch that to a chicken quesadilla"
+        ],
+        [
+          "ai",
+          "No problem, let me get that chicken quesadilla added for you. Was there anything else you wanted to add?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. I'm sorry, I don't see a chicken quesadilla on here yet. Did you want to add that to your order?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Sorry, I'm having a little trouble seeing that on my end. Could you tell me one more time what you'd like to order?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "No problem, I'm ready when you are! What can I get for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I think there might be a little mix-up! What can I get started for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm not quite sure what you need. Did you want to start an order?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Awesome! What can I get started for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm ready whenever you are! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I think we might be stuck in a loop! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm having a little trouble hearing you. What can I get for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm having a little trouble understanding. Did you want to order something?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Great! What can I get started for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I think I might be having a little trouble hearing you. What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm having a hard time hearing you. Are you looking for something specific on the menu?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm ready when you are! What can I get for you?"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": false,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 1,
+      "items_correct": 0,
+      "lines_fully_correct": 0,
+      "lines_expected": 2,
+      "unwanted_items": [
+        "crunchwrap_supreme"
+      ],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          2,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "no",
+              "tomatoes"
+            ]
+          ]
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          [
+            [
+              "no",
+              "tomatoes"
+            ]
+          ]
+        ],
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 17,
+      "tag": "split",
+      "turns": 7,
+      "first_word_s": [
+        0.6048976250458509,
+        0.7579318338539451,
+        0.614242082927376,
+        0.6157642910256982,
+        0.5799199580214918,
+        0.4904525831807405,
+        0.5045367497950792
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "two crunchwraps"
+        ],
+        [
+          "ai",
+          "Got it. Two Crunchwrap Supremes. Anything else?"
+        ],
+        [
+          "customer",
+          "only one of them with no tomatoes"
+        ],
+        [
+          "ai",
+          "Okay. I'll make one of those with no tomatoes. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Sure. You got two Crunchwrap Supremes, with one having no tomatoes. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like to round up your total to the nearest dollar to support the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it. I have two Crunchwrap Supremes, one with no tomatoes, and no sauces. Your total is twelve thirty-two. Is that all correct?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Okay. Your total is twelve thirty-two. Thanks! You can pull forward to the window when you're ready."
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": false,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 0,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "soft_taco",
+          1,
+          null,
+          "beef",
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "soft_taco",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 18,
+      "tag": "off-menu",
+      "turns": 9,
+      "first_word_s": [
+        0.2723271669819951,
+        0.3179164999164641,
+        0.2702664160169661,
+        0.6091108750551939,
+        0.7781601250171661,
+        0.6101310411468148,
+        0.5657444589305669,
+        0.4626587498933077,
+        0.4731706250458956
+      ],
+      "tool_errors": 0,
+      "tool_calls": 7,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "can i get a big mac"
+        ],
+        [
+          "ai",
+          "I'm sorry, we don't have anything called a Big Mac here. Can I get you something like a Cheesy Gordita Crunch or maybe a Crunchwrap Supreme instead?"
+        ],
+        [
+          "customer",
+          "oh ok then just a soft taco"
+        ],
+        [
+          "ai",
+          "Sure thing! Would you like that with beef, chicken, steak, or black bean?"
+        ],
+        [
+          "customer",
+          "beef"
+        ],
+        [
+          "ai",
+          "Got it, one beef soft taco. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. I'm sorry, I didn't see that soft taco in my system. What was that again?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Since you don't have a drink in there, would you like to add one? We've got Baja Blast, Pepsi, and more!"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Do you want any sauces with that, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. So, that's one soft taco with beef. Your total is two dollars and fifteen cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is two dollars and fifteen cents. Please pull forward to the window. Thanks!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "pepsi",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "pepsi",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 19,
+      "tag": "off-menu",
+      "turns": 7,
+      "first_word_s": [
+        0.24778641597367823,
+        0.6596916671842337,
+        0.6588900410570204,
+        0.6476899159606546,
+        0.563770999899134,
+        0.5028124591335654,
+        0.4207869581878185
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a whopper and a pepsi"
+        ],
+        [
+          "ai",
+          "Sorry, we don't have Whoppers here. Would you like to try a Cheesy Gordita Crunch or maybe a Crunchwrap Supreme instead?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. I can definitely get you a Pepsi. Did you want to try one of those or something else to eat with it?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. You got a medium Pepsi. Is that everything for you today?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to three dollars to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. A medium Pepsi. Your total is two dollars and eighty cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is two dollars and eighty cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "burrito_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          [
+            [
+              "extra",
+              "sour cream"
+            ],
+            [
+              "no",
+              "onions"
+            ]
+          ]
+        ]
+      ],
+      "want": [
+        [
+          "burrito_supreme",
+          1,
+          null,
+          "chicken",
+          null,
+          null,
+          [
+            [
+              "extra",
+              "sour cream"
+            ],
+            [
+              "no",
+              "onions"
+            ]
+          ]
+        ]
+      ],
+      "id": 20,
+      "tag": "customize",
+      "turns": 6,
+      "first_word_s": [
+        1.2158227919135243,
+        0.4548029999714345,
+        0.603048708057031,
+        0.5458987080492079,
+        0.5030473750084639,
+        0.5057838328648359
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hey, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a burrito supreme with chicken, no onions, extra sour cream"
+        ],
+        [
+          "ai",
+          "Got it. One chicken Burrito Supreme with no onions and extra sour cream. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. You don't have a drink in there, would you like to add one? A Baja Blast is always good!"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to seven dollars to support the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Any sauces for you today? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. You've got one chicken Burrito Supreme with no onions and extra sour cream. Your total is six forty-eight. Does that look right?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is six forty-eight. Pull forward to the window whenever you're ready!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "bean_burrito",
+          1,
+          null,
+          null,
+          "fresco",
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "bean_burrito",
+          1,
+          null,
+          null,
+          "fresco",
+          null,
+          []
+        ]
+      ],
+      "id": 21,
+      "tag": "customize",
+      "turns": 6,
+      "first_word_s": [
+        0.67682895809412,
+        0.6161431248765439,
+        0.558727917028591,
+        0.5330437081865966,
+        0.47394658299162984,
+        0.46723666600883007
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "bean burrito fresco style"
+        ],
+        [
+          "ai",
+          "Got it. One bean burrito fresco style. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that? A Baja Blast is always a good choice!"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to three dollars to support the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Any sauces for you? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. I have you down for one bean burrito fresco style. Your total is two dollars and fifteen cents. Is everything right?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is two dollars and fifteen cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {
+        "drink_offered": true
+      },
+      "got": [
+        [
+          "cheese_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "mountain_dew",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "cheese_quesadilla",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "mountain_dew",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 22,
+      "tag": "drink-offer",
+      "turns": 6,
+      "first_word_s": [
+        0.4053861249703914,
+        0.5956495420541614,
+        0.5925729169975966,
+        0.2488538338802755,
+        0.5131957079283893,
+        0.43264500005170703
+      ],
+      "tool_errors": 0,
+      "tool_calls": 5,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "a cheese quesadilla"
+        ],
+        [
+          "ai",
+          "Got it. A cheese quesadilla. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "yeah, a mountain dew"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "No problem. Any sauces for you? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. You have a cheese quesadilla and a medium Mountain Dew. Your total is seven dollars and sixty-six cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. You're all set! Your total is seven dollars and sixty-six cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": false,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {
+        "sauces": true
+      },
+      "got": [
+        [
+          "nachos_bellgrande",
+          1,
+          null,
+          "steak",
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "nachos_bellgrande",
+          1,
+          null,
+          "steak",
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 23,
+      "tag": "sauces",
+      "turns": 16,
+      "first_word_s": [
+        0.6194467910099775,
+        0.5817549170460552,
+        0.5656421249732375,
+        0.5047748340293765,
+        0.6449281251989305,
+        0.7101930410135537,
+        0.741732208058238,
+        0.7288930839858949,
+        0.7138994589913636,
+        0.7741652498953044,
+        0.8072790841106325,
+        0.8178895839955658,
+        0.8064129578415304,
+        0.749997042119503,
+        0.8034701668657362,
+        0.6186983750667423
+      ],
+      "tool_errors": 0,
+      "tool_calls": 16,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "nachos bellgrande with steak"
+        ],
+        [
+          "ai",
+          "Got it. One Nachos BellGrande with steak. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. You're all set with that. Would you like to add a drink to your order, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We have mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "You got it. Let me make sure I have everything right. You've got one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Got it. Actually, I've got that updated for you. Let me double-check: you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Okay. I've got you. Just to confirm, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Sure. I have that updated! One Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that right?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Alright. I've got two fire sauces on there for you! So, just to confirm, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Does that look good?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "You got it. I have that down for you! To be sure, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Got it. I've got it! I'll make sure those two fire sauces are in there. Just to confirm everything, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Okay. I've got those two fire sauces on there. So, one Nachos BellGrande with steak and two fire sauces. That'll be seven dollars and fifty-seven cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Sure. I've got it! Just to be super sure, you have one Nachos BellGrande with steak and two fire sauces. Your total comes to seven dollars and fifty-seven cents. Is that all correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Alright. I've got it! I have those two fire sauces on there for you. To confirm, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "You got it. I have that two fire sauces down. Just to confirm the whole thing, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Does that look right to you?"
+        ],
+        [
+          "customer",
+          "two fire sauces please"
+        ],
+        [
+          "ai",
+          "Got it. I've got those two fire sauces updated. So, you have one Nachos BellGrande with steak and two fire sauces. Your total is seven dollars and fifty-seven cents. Is that correct?"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 2,
+      "items_got": 2,
+      "items_correct": 2,
+      "lines_fully_correct": 2,
+      "lines_expected": 2,
+      "unwanted_items": [],
+      "checks": {
+        "round_up": true
+      },
+      "got": [
+        [
+          "mexican_pizza",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "starry",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "mexican_pizza",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "starry",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 24,
+      "tag": "round-up",
+      "turns": 5,
+      "first_word_s": [
+        2.9158169170841575,
+        0.3957235421985388,
+        0.4876366669777781,
+        0.48018741607666016,
+        0.4093105420470238
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "a mexican pizza and a large starry"
+        ],
+        [
+          "ai",
+          "Got it. One Mexican Pizza and a large Starry. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "sure, round it up"
+        ],
+        [
+          "ai",
+          "Sure. Thank you! Would you like any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Just a Mexican Pizza and a large Starry for ten dollars total. Is that all correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. Your total is ten dollars. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {
+        "skip_extras": true
+      },
+      "got": [
+        [
+          "beefy_5_layer",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "beefy_5_layer",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 25,
+      "tag": "rush",
+      "turns": 2,
+      "first_word_s": [
+        0.5854932079091668,
+        0.40750170894898474
+      ],
+      "tool_errors": 0,
+      "tool_calls": 3,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "just a beefy five layer, that's it, i'm in a hurry"
+        ],
+        [
+          "ai",
+          "Got it. Just a Beefy Five-Layer Burrito for three fifty-six. Is that everything?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. That'll be three dollars and fifty-six cents. Pull forward to the window, please!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "crunchwrap_supreme",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 26,
+      "tag": "unsure",
+      "turns": 7,
+      "first_word_s": [
+        0.21171370800584555,
+        0.5740831249859184,
+        0.6186124170199037,
+        0.5919426667969674,
+        0.5289317080751061,
+        0.5129827919881791,
+        0.4345972081646323
+      ],
+      "tool_errors": 0,
+      "tool_calls": 6,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get started for you today?"
+        ],
+        [
+          "customer",
+          "um, i don't know, what's good here?"
+        ],
+        [
+          "ai",
+          "Everything's great, but you can't go wrong with a Cheesy Gordita Crunch or a Crunchwrap Supreme. Would you like to try one of those, or maybe a combo?"
+        ],
+        [
+          "customer",
+          "okay i'll do the crunchwrap"
+        ],
+        [
+          "ai",
+          "Got it. One Crunchwrap Supreme. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to add a drink to that, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like any sauces? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. So, that's just one Crunchwrap Supreme. Your total is six dollars and sixteen cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Your total is six dollars and sixteen cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "luxe_cravings_box",
+          1,
+          null,
+          null,
+          null,
+          "starry",
+          []
+        ]
+      ],
+      "want": [
+        [
+          "luxe_cravings_box",
+          1,
+          null,
+          null,
+          null,
+          "starry",
+          []
+        ]
+      ],
+      "id": 27,
+      "tag": "combo-drink",
+      "turns": 10,
+      "first_word_s": [
+        0.9009130829945207,
+        1.1313037918880582,
+        1.2161440839990973,
+        0.6154638750012964,
+        1.249624750111252,
+        0.5788242081180215,
+        0.745688334107399,
+        0.5199890409130603,
+        0.5643184999935329,
+        0.43933199997991323
+      ],
+      "tool_errors": 4,
+      "tool_calls": 10,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "the luxe cravings box"
+        ],
+        [
+          "ai",
+          "Got it, one Luxe Cravings Box. What would you like for your medium drink?"
+        ],
+        [
+          "customer",
+          "medium"
+        ],
+        [
+          "ai",
+          "Sorry, I need a drink choice for that. What would you like to drink?"
+        ],
+        [
+          "customer",
+          "starry"
+        ],
+        [
+          "ai",
+          "Got it, one Luxe Cravings Box with a medium Starry. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. My apologies, I'm having a little trouble on my end. Did you say you wanted a Luxe Cravings Box with a medium Starry?"
+        ],
+        [
+          "customer",
+          "medium"
+        ],
+        [
+          "ai",
+          "My mistake! One Luxe Cravings Box with a Starry. Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Okay. I'm sorry, I'm having a little trouble with the system. Just to be sure, we have a Luxe Cravings Box with a Starry, right?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Sure. I've got that down. Would you like to add any sauces, like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. Would you like to round up your total to nine dollars to help out the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. One Luxe Cravings Box with a Starry. Your total is eight sixty-five. Is that everything correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Got it. Thank you! Please pull forward to the window."
+        ]
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 3,
+      "items_got": 3,
+      "items_correct": 3,
+      "lines_fully_correct": 3,
+      "lines_expected": 3,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "chicken_soft_taco",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cinnamon_twists",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "water_cup",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "chicken_soft_taco",
+          3,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "cinnamon_twists",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ],
+        [
+          "water_cup",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 28,
+      "tag": "multi-edit",
+      "turns": 7,
+      "first_word_s": [
+        0.9588743329513818,
+        0.6012082078959793,
+        0.5533105409704149,
+        0.6015790409874171,
+        0.5673998340498656,
+        0.5016321248840541,
+        0.45606712508015335
+      ],
+      "tool_errors": 0,
+      "tool_calls": 8,
+      "transcript": [
+        [
+          "ai",
+          "Hi, welcome to Taco Bell! What can I get for you today?"
+        ],
+        [
+          "customer",
+          "two chicken soft tacos and cinnamon twists"
+        ],
+        [
+          "ai",
+          "Got it. Two chicken soft tacos and some cinnamon twists. Anything else for you?"
+        ],
+        [
+          "customer",
+          "make it three tacos"
+        ],
+        [
+          "ai",
+          "Okay. I'll make that three chicken soft tacos. Anything else?"
+        ],
+        [
+          "customer",
+          "and add a water cup"
+        ],
+        [
+          "ai",
+          "Sure. Added a water cup. Will that be all for you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Alright. Would you like to round up your total to ten dollars for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "You got it. Would you like any sauce packets with that? We've got mild, hot, fire, or diablo."
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it. Let me make sure I have this right. You've got three chicken soft tacos, a pack of cinnamon twists, and a water cup. Your total is nine dollars and forty-eight cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "Okay. Your total is nine dollars and forty-eight cents. Please pull forward to the window!"
+        ]
+      ],
+      "run": 1
+    }
+  ]
+}

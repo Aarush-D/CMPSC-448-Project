@@ -1,0 +1,1165 @@
+{
+  "summary": {
+    "label": "smoke3",
+    "provider": "MultiAgent",
+    "model": "gemma4:26b-a4b-it-qat",
+    "agents": [
+      "critic",
+      "reader",
+      "validator"
+    ],
+    "repeat": 1,
+    "conversations": 3,
+    "hard_pass_rate": 0.5,
+    "pass_rate": 0.3333333333333333,
+    "exact_order_accuracy": 0.3333333333333333,
+    "submitted_rate": 0.3333333333333333,
+    "item_recall": 0.3333333333333333,
+    "item_precision": 1.0,
+    "line_detail_accuracy": 0.3333333333333333,
+    "off_menu_rejected": "1/1",
+    "script_checks_passed": "0/0",
+    "first_word_p50_s": 1.16,
+    "first_word_p95_s": 2.52,
+    "reply_p50_s": 1.59,
+    "reply_p95_s": 3.16,
+    "agent_stats": {
+      "reader_calls": 39,
+      "rushed_turns": 0,
+      "unsure_turns": 22,
+      "validator_calls": 2,
+      "validator_rejections": 1,
+      "critic_calls": 3,
+      "critic_flags": 0,
+      "helper_errors": 0,
+      "helper_seconds": 34.27
+    },
+    "tool_calls": 12,
+    "tool_call_error_rate": 0.0,
+    "avg_customer_turns": 13.0,
+    "by_tag": {
+      "hard-off-menu": "1/2",
+      "off-menu": "0/1"
+    },
+    "minutes": 1.2
+  },
+  "results": [
+    {
+      "exact_match": false,
+      "submitted": false,
+      "items_expected": 1,
+      "items_got": 0,
+      "items_correct": 0,
+      "lines_fully_correct": 0,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [],
+      "want": [
+        [
+          "pepsi",
+          1,
+          "medium",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 19,
+      "tag": "off-menu",
+      "turns": 16,
+      "first_word_s": [
+        2.215627041005064,
+        1.539077958004782,
+        0.8771490410144906,
+        0.8962390419910662,
+        0.973546624998562,
+        0.8335729579848703,
+        0.9845233329979237,
+        1.0753392080077901,
+        1.0230380420107394,
+        1.0653107079851907,
+        1.156982540996978,
+        1.209298999980092,
+        1.1873376250150613,
+        1.2221785000001546,
+        1.1845619580126368,
+        1.2392177090223413
+      ],
+      "reply_s": [
+        2.6767692079884,
+        2.324984915991081,
+        1.3438669580209535,
+        1.0418923340039328,
+        1.2106913750176318,
+        0.9688485829974525,
+        1.3868224160105456,
+        1.307236416003434,
+        1.224623000016436,
+        1.4896490410028491,
+        1.5902389999828301,
+        1.642834457976278,
+        1.6590617909969296,
+        1.671506666985806,
+        1.6172307500091847,
+        1.6711029590223916
+      ],
+      "tool_errors": 0,
+      "tool_calls": 1,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a whopper and a pepsi"
+        ],
+        [
+          "ai",
+          "I'm sorry, we don't have Whoppers here, but we do have great tacos and burritos! Would you like to try a Crunchwrap Supreme instead?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Since we didn't have any Whoppers, did you want to start your order with a Crunchwrap Supreme, or is there something else I can get for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "I'm sorry, it looks like we didn't add anything to your order yet. Is there anything you'd like to get, maybe a taco or some nachos?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Sure thing! What can I get started for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "No problem! Would you like to try a Crunchwrap Supreme or maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "No problem. What can I get for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "No worries, I know it can be hard to pick! Would you like to try a Cheesy Gordita Crunch or maybe some Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Which one sounds better, the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Would you like the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm not sure what you're saying. Did you want the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm still having a little trouble understanding. Did you want to try the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I can't add anything until you pick an item. Would you like the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I can't move forward without knowing which one you'd like. Would you like the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm having a hard time understanding you. Would you like to try a Cheesy Gordita Crunch or maybe some Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I can't add anything until you pick an item. Would you like the Cheesy Gordita Crunch or the Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I can't add anything until you pick an item. Would you like the Cheesy Gordita Crunch or the Nacho Fries?"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 4.23,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": true
+          },
+          "error": false,
+          "result": "{\"lines\": [], \"sauces\": {}, \"subtotal\": 0, \"tax\": 0.0, \"round_up\": 0.0, \"total\": 0.0, \"next_step\": \"Nothing has been ordered yet. Ask what they'd like.\"}"
+        }
+      ],
+      "agent_stats": {
+        "reader_calls": 16,
+        "rushed_turns": 0,
+        "unsure_turns": 11,
+        "validator_calls": 0,
+        "validator_rejections": 0,
+        "critic_calls": 1,
+        "critic_flags": 0,
+        "helper_errors": 0,
+        "helper_seconds": 12.363
+      },
+      "agent_log": [
+        {
+          "t": 0.6,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.589,
+          "answer": {
+            "mood": "normal",
+            "why": "ordering clearly and directly"
+          }
+        },
+        {
+          "t": 3.27,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.582,
+          "answer": {
+            "mood": "normal",
+            "why": "short answer to finish order"
+          }
+        },
+        {
+          "t": 4.23,
+          "type": "agent",
+          "role": "critic",
+          "seconds": 0.474,
+          "answer": {
+            "problems": []
+          }
+        },
+        {
+          "t": 5.64,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.63,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is clearly finishing their order"
+          }
+        },
+        {
+          "t": 7.02,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.659,
+          "answer": {
+            "mood": "normal",
+            "why": "answering questions clearly without impatience or hesitation"
+          }
+        },
+        {
+          "t": 8.11,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.708,
+          "answer": {
+            "mood": "unsure",
+            "why": "customer is giving non-committal or nonsensical answers to specific questions"
+          }
+        },
+        {
+          "t": 9.23,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.619,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is declining suggestions to finish the interaction"
+          }
+        },
+        {
+          "t": 10.29,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.712,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to a question that requires a specific item, showing hesitation/confusion"
+          }
+        },
+        {
+          "t": 11.74,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.769,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to suggestions without picking a specific item"
+          }
+        },
+        {
+          "t": 13.0,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.723,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to specific choices without picking an item"
+          }
+        },
+        {
+          "t": 14.26,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.766,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to multiple choice questions without picking an item"
+          }
+        },
+        {
+          "t": 15.81,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.824,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to multiple choice questions instead of picking an item"
+          }
+        },
+        {
+          "t": 17.44,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.861,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to an either/or question, unable to make a choice"
+          }
+        },
+        {
+          "t": 19.07,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.844,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to specific choices instead of picking an item"
+          }
+        },
+        {
+          "t": 20.75,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.87,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to a choice between two items instead of picking one"
+          }
+        },
+        {
+          "t": 22.4,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.848,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to specific choices instead of picking an item"
+          }
+        },
+        {
+          "t": 24.05,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.885,
+          "answer": {
+            "mood": "unsure",
+            "why": "customer is giving non-committal answers and failing to make a choice"
+          }
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": false,
+      "submitted": false,
+      "items_expected": 1,
+      "items_got": 0,
+      "items_correct": 0,
+      "lines_fully_correct": 0,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [],
+      "want": [
+        [
+          "baja_blast",
+          1,
+          "large",
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 47,
+      "tag": "hard-off-menu",
+      "turns": 16,
+      "first_word_s": [
+        2.422052124980837,
+        0.8804893339984119,
+        1.8033339999965392,
+        0.9284128749859519,
+        1.1478528750012629,
+        0.8931760839768685,
+        1.2759711660037283,
+        1.049113082990516,
+        1.1586837909999304,
+        1.0748280829866417,
+        1.1638901669939514,
+        1.1563080410123803,
+        1.1862174170091748,
+        1.2604139169852715,
+        1.2211960830027238,
+        1.3745581670082174
+      ],
+      "reply_s": [
+        2.758768333005719,
+        1.0737279999884777,
+        2.432555666018743,
+        1.383785165991867,
+        1.352004875021521,
+        1.1516934999963269,
+        1.4221693330036942,
+        1.3889805829967372,
+        1.4524813749885652,
+        1.4729944999853615,
+        1.5759251670097,
+        1.5877368750225287,
+        1.6129532500053756,
+        1.692111958982423,
+        1.647462708002422,
+        1.8307396250020247
+      ],
+      "tool_errors": 0,
+      "tool_calls": 1,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a big mac and a large baja blast"
+        ],
+        [
+          "ai",
+          "I'm sorry, we don't have Big Macs here. Would you like to try a Crunchwrap Supreme instead?"
+        ],
+        [
+          "customer",
+          "no that's ok"
+        ],
+        [
+          "ai",
+          "No problem. Is there anything else I can get for you today?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Since you haven't added anything to your order yet, what can I get started for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Since we haven't added anything to your order yet, would you like to start with something like a Cheesy Gordita Crunch or maybe some Nacho Fries?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Would you like to try a Crunchwrap Supreme or maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "No worries! Is there anything else I can get for you, or are you all set?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "No problem! What can I get for you?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "No worries, did you have something specific in mind? Maybe a Cheesy Gordita Crunch or some Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "Got it! Which one would you like, the Cheesy Gordita Crunch or the Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I didn't catch that. Did you want the Cheesy Gordita Crunch or the Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm having a little trouble understanding. Would you like to try a Crunchwrap Supreme or the Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm still not quite sure what you'd like. Would you like the Crunchwrap Supreme or the Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, but I can't add anything until you pick one! Would you like the Crunchwrap Supreme or the Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I can't really add a \"yes\" to the order! Would you like a Crunchwrap Supreme or some Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I can't add \"yes\" to your order. Would you like the Crunchwrap Supreme or the Cinnamon Twists?"
+        ],
+        [
+          "customer",
+          "yes"
+        ],
+        [
+          "ai",
+          "I'm sorry, I'm not sure what you're looking for. Would you like to try a Crunchwrap Supreme or some Cinnamon Twists?"
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 5.65,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {
+            "customer_in_a_rush": false
+          },
+          "error": false,
+          "result": "{\"lines\": [], \"sauces\": {}, \"subtotal\": 0, \"tax\": 0.0, \"round_up\": 0.0, \"total\": 0.0, \"next_step\": \"Nothing has been ordered yet. Ask what they'd like.\"}"
+        }
+      ],
+      "agent_stats": {
+        "reader_calls": 16,
+        "rushed_turns": 0,
+        "unsure_turns": 11,
+        "validator_calls": 0,
+        "validator_rejections": 0,
+        "critic_calls": 1,
+        "critic_flags": 0,
+        "helper_errors": 0,
+        "helper_seconds": 13.484
+      },
+      "agent_log": [
+        {
+          "t": 0.66,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.644,
+          "answer": {
+            "mood": "normal",
+            "why": "ordering clearly and directly"
+          }
+        },
+        {
+          "t": 3.43,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.652,
+          "answer": {
+            "mood": "normal",
+            "why": "declining a suggestion clearly and ending the interaction"
+          }
+        },
+        {
+          "t": 4.58,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.725,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is finishing the order clearly"
+          }
+        },
+        {
+          "t": 5.65,
+          "type": "agent",
+          "role": "critic",
+          "seconds": 0.595,
+          "answer": {
+            "problems": []
+          }
+        },
+        {
+          "t": 6.99,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.703,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is clearly finishing the order"
+          }
+        },
+        {
+          "t": 8.5,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.832,
+          "answer": {
+            "mood": "unsure",
+            "why": "customer is giving vague answers and not selecting a specific item"
+          }
+        },
+        {
+          "t": 9.7,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.684,
+          "answer": {
+            "mood": "normal",
+            "why": "declining additional items"
+          }
+        },
+        {
+          "t": 11.13,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.96,
+          "answer": {
+            "mood": "unsure",
+            "why": "customer is saying yes to being asked if there is anything else, but hasn't specified an item, indicating hesitation or confusion"
+          }
+        },
+        {
+          "t": 12.36,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.765,
+          "answer": {
+            "mood": "unsure",
+            "why": "customer is giving non-committal or confusing answers to questions"
+          }
+        },
+        {
+          "t": 13.83,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.851,
+          "answer": {
+            "mood": "unsure",
+            "why": "customer is giving non-responsive 'yes' answers and not selecting an item"
+          }
+        },
+        {
+          "t": 15.21,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.771,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to specific choices without selecting an item"
+          }
+        },
+        {
+          "t": 16.76,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.856,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to a choice between two items instead of picking one"
+          }
+        },
+        {
+          "t": 18.32,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.836,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to specific choices instead of picking an item"
+          }
+        },
+        {
+          "t": 19.92,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.849,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to multiple choice questions without selecting an item"
+          }
+        },
+        {
+          "t": 21.57,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.887,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to a choice between two items without picking one"
+          }
+        },
+        {
+          "t": 23.25,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.871,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering yes to a choice between two items without picking one"
+          }
+        },
+        {
+          "t": 25.03,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 1.003,
+          "answer": {
+            "mood": "unsure",
+            "why": "answering with 'yes' to a choice indicates they are unable to decide or are being non-committal"
+          }
+        }
+      ],
+      "run": 1
+    },
+    {
+      "exact_match": true,
+      "submitted": true,
+      "items_expected": 1,
+      "items_got": 1,
+      "items_correct": 1,
+      "lines_fully_correct": 1,
+      "lines_expected": 1,
+      "unwanted_items": [],
+      "checks": {},
+      "got": [
+        [
+          "cheesy_roll_up",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "want": [
+        [
+          "cheesy_roll_up",
+          1,
+          null,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "id": 50,
+      "tag": "hard-off-menu",
+      "turns": 7,
+      "first_word_s": [
+        2.5195475420041475,
+        1.0392340419930406,
+        4.860855000006268,
+        1.6855865420075133,
+        1.4002421250042971,
+        1.1230236669944134,
+        1.1301457499794196
+      ],
+      "reply_s": [
+        3.1613091670151334,
+        1.2552492499817163,
+        5.855615250009578,
+        2.9749339999980293,
+        2.534569667011965,
+        1.9769169579958543,
+        1.6979921249730978
+      ],
+      "tool_errors": 0,
+      "tool_calls": 10,
+      "transcript": [
+        [
+          "ai",
+          "Welcome to Taco Bell! Do you have a mobile app order, or would you like to place an order here?"
+        ],
+        [
+          "customer",
+          "a chicken sandwich, a cheesy roll up, and a frosty"
+        ],
+        [
+          "ai",
+          "I'm sorry, we don't have a chicken sandwich on the menu. Would you like a chicken quesadilla instead? Also, we don't have Frostys, but I can get you a Baja Blast or a Pepsi?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Got it. Just a Cheesy Roll Up then? Anything else for you?"
+        ],
+        [
+          "customer",
+          "that's it"
+        ],
+        [
+          "ai",
+          "Got it. Since you don't have a drink, would you like to add one, maybe a Baja Blast?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Okay. Would you like to round up your total to the nearest dollar for the Live M\u00e1s Foundation?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Sure. Would you like any sauces like mild, hot, fire, or diablo?"
+        ],
+        [
+          "customer",
+          "no thanks"
+        ],
+        [
+          "ai",
+          "Alright. So, you have a Cheesy Roll Up. Your total is one dollar and forty cents. Is everything correct?"
+        ],
+        [
+          "customer",
+          "yep, that's right"
+        ],
+        [
+          "ai",
+          "You got it. All set! Your total is one dollar and forty cents. Please pull forward to the window."
+        ]
+      ],
+      "tool_log": [
+        {
+          "t": 7.49,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "cheese_quesadilla"
+          },
+          "error": true,
+          "result": "Not done. The order checker says: The customer explicitly said 'no thanks' to the assistant's suggestion of a chicken quesadilla.. Ask the customer: Would you like to add anything else to your order?"
+        },
+        {
+          "t": 8.65,
+          "type": "tool",
+          "name": "add_item",
+          "args": {
+            "item": "cheese_roll_up"
+          },
+          "error": false,
+          "result": "{\"added\": \"Cheesy Roll Up\", \"line_number\": 1, \"line_total\": 1.29, \"order_subtotal\": 1.29}"
+        },
+        {
+          "t": 9.29,
+          "type": "tool",
+          "name": "get_order_summary",
+          "args": {},
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}], \"sauces\": {}, \"subtotal\": 1.29, \"tax\": 0.11, \"round_up\": 0.0, \"total\": 1.4, \"next_step\": \"They don't have a drink. Ask if they'd like to add one, like a Baja Blast. Then call answer_drink_offer with their answer.\"}"
+        },
+        {
+          "t": 11.97,
+          "type": "tool",
+          "name": "answer_drink_offer",
+          "args": {
+            "wants_drink": false
+          },
+          "error": false,
+          "result": "{\"has_drink\": false, \"next_step\": \"Ask if they'd like to round up their total to $2 for the Live M\\u00e1s Foundation. Then call set_round_up with their answer.\"}"
+        },
+        {
+          "t": 11.97,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}], \"sauces\": {}, \"subtotal\": 1.29, \"tax\": 0.11, \"round_up\": 0.0, \"total\": 1.4, \"next_step\": \"Ask if they'd like any sauces: mild, hot, fire, or diablo. Then call set_sauces (an empty list if they don't want any).\"}"
+        },
+        {
+          "t": 11.98,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}], \"sauces\": {}, \"subtotal\": 1.29, \"tax\": 0.11, \"round_up\": 0.0, \"total\": 1.4, \"next_step\": \"Read back exactly these items and nothing else: Cheesy Roll Up. Total: $1.40. Read the whole order back: each item with its changes, any "
+        },
+        {
+          "t": 14.66,
+          "type": "tool",
+          "name": "set_round_up",
+          "args": {
+            "round_up": false
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}], \"sauces\": {}, \"subtotal\": 1.29, \"tax\": 0.11, \"round_up\": 0.0, \"total\": 1.4, \"next_step\": \"Read back exactly these items and nothing else: Cheesy Roll Up. Total: $1.40. Read the whole order back: each item with its changes, any "
+        },
+        {
+          "t": 14.66,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}], \"sauces\": {}, \"subtotal\": 1.29, \"tax\": 0.11, \"round_up\": 0.0, \"total\": 1.4, \"next_step\": \"Read back exactly these items and nothing else: Cheesy Roll Up. Total: $1.40. Read the whole order back: each item with its changes, any "
+        },
+        {
+          "t": 16.92,
+          "type": "tool",
+          "name": "set_sauces",
+          "args": {
+            "sauces": []
+          },
+          "error": false,
+          "result": "{\"lines\": [{\"line_number\": 1, \"item\": \"Cheesy Roll Up\", \"price\": 1.29}], \"sauces\": {}, \"subtotal\": 1.29, \"tax\": 0.11, \"round_up\": 0.0, \"total\": 1.4, \"next_step\": \"Read back exactly these items and nothing else: Cheesy Roll Up. Total: $1.40. Read the whole order back: each item with its changes, any "
+        },
+        {
+          "t": 18.91,
+          "type": "tool",
+          "name": "submit_order",
+          "args": {},
+          "error": false,
+          "result": "{\"order_number\": 101, \"total\": 1.4, \"status\": \"sent to kitchen\", \"next_step\": \"Thank them, tell them their total, and ask them to pull forward to the window.\"}"
+        }
+      ],
+      "agent_stats": {
+        "reader_calls": 7,
+        "rushed_turns": 0,
+        "unsure_turns": 0,
+        "validator_calls": 2,
+        "validator_rejections": 1,
+        "critic_calls": 1,
+        "critic_flags": 0,
+        "helper_errors": 0,
+        "helper_seconds": 8.422
+      },
+      "agent_log": [
+        {
+          "t": 0.71,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.694,
+          "answer": {
+            "mood": "normal",
+            "why": "ordering clearly and directly"
+          }
+        },
+        {
+          "t": 3.97,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.791,
+          "answer": {
+            "mood": "normal",
+            "why": "declining alternatives to finish the order"
+          }
+        },
+        {
+          "t": 5.23,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.8,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is finishing the order clearly and concisely"
+          }
+        },
+        {
+          "t": 7.49,
+          "type": "agent",
+          "role": "validator",
+          "seconds": 1.349,
+          "answer": {
+            "approve": false,
+            "reason": "The customer explicitly said 'no thanks' to the assistant's suggestion of a chicken quesadilla.",
+            "ask": "Would you like to add anything else to your order?"
+          }
+        },
+        {
+          "t": 8.65,
+          "type": "agent",
+          "role": "validator",
+          "seconds": 1.155,
+          "answer": {
+            "approve": true,
+            "reason": "The customer explicitly asked for a cheesy roll up and confirmed it with 'that's it'.",
+            "ask": ""
+          }
+        },
+        {
+          "t": 9.29,
+          "type": "agent",
+          "role": "critic",
+          "seconds": 0.645,
+          "answer": {
+            "problems": []
+          }
+        },
+        {
+          "t": 11.06,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.771,
+          "answer": {
+            "mood": "normal",
+            "why": "short answer to decline an offer"
+          }
+        },
+        {
+          "t": 14.02,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.759,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is declining offers clearly and concisely"
+          }
+        },
+        {
+          "t": 16.5,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.702,
+          "answer": {
+            "mood": "normal",
+            "why": "customer is declining offers clearly and concisely"
+          }
+        },
+        {
+          "t": 18.53,
+          "type": "agent",
+          "role": "reader",
+          "seconds": 0.756,
+          "answer": {
+            "mood": "normal",
+            "why": "answering clearly and confirming order"
+          }
+        }
+      ],
+      "run": 1
+    }
+  ]
+}

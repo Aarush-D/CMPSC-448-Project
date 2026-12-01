@@ -55,9 +55,14 @@ aliases count as asking ("crunch rap" = Crunchwrap Supreme, "baja" = Baja Blast,
 Locos Taco). A drink with no size said is fine (it defaults to medium). Items that come with \
 standard ingredients are fine without the customer listing them.
 
+Substitutes and guesses need an explicit yes. If the item is not what the customer actually named \
+(a suggestion, a replacement for something not on the menu, or a guess at what an unclear word meant, \
+e.g. "chicken sandwich" -> Chicken Quesadilla), approve it ONLY if the customer clearly said yes to \
+that exact item ("yes", "sure", "yeah the quesadilla"). "No thanks", "that's it", "that's all", \
+silence, or ordering something else is NOT a yes.
+
 Reject it ONLY if you are confident it is wrong, for example:
-- the item is a substitute or suggestion the customer never clearly said yes to (if the assistant \
-suggested something, "that's it", "no", or ordering something else is NOT a yes);
+- the item is a substitute, suggestion, or guess the customer never clearly said yes to;
 - the item is something the customer asked to remove or cancel;
 - the quantity, size, protein, style, or ingredient changes don't match what the customer said;
 - the customer was only repeating or confirming an item already on the order (adding it would \
@@ -68,18 +73,22 @@ Answer with JSON only:
 assistant should ask the customer, else empty>"}"""
 
 CRITIC_PROMPT = """\
-You check a finished drive-thru order before it is read back to the customer. Compare the full \
-conversation with the order lines. Later words override earlier ones (if the customer changed or \
-cancelled something, the latest request wins).
+You check a finished drive-thru order before it is read back to the customer. Work in two steps.
 
-List every mismatch: an item the customer wanted that is missing, an item on the order the customer \
-didn't ask for or didn't agree to, or a wrong quantity, size, protein, style, combo drink, or \
-ingredient change. Don't flag: things that aren't on this restaurant's menu (if the assistant told the \
-customer an item isn't available, leaving it off is correct), drink sizes left at the default medium, \
-standard ingredients, or the order of the lines. If everything matches, return an empty list.
+Step 1: read ONLY the customer's lines and list every item the customer wants in the end, with \
+quantity and details (size, protein, changes). Customers often name several things in one sentence: \
+list each one. Later words override earlier ones (a change or cancel wins). Leave out things the \
+assistant said aren't on the menu, and suggestions the customer didn't clearly say yes to.
+
+Step 2: compare your list with the order lines. A problem is: an item from your list missing from the \
+order, an order line that is not on your list (the customer never asked for it or agreed to it), or a \
+wrong quantity, size, protein, style, combo drink, or ingredient change. Don't flag drink sizes left at \
+the default medium, standard ingredients, or the order of the lines.
 
 Answer with JSON only:
-{"problems": [{"line_number": <int or null>, "problem": "<what is wrong and what it should be>"}]}"""
+{"customer_wants": ["<item 1 with details>", "..."],
+ "problems": [{"line_number": <int or null>, "problem": "<what is wrong and what it should be>"}]}
+"problems" is an empty list if the order matches."""
 
 
 def _enabled_agents(agents: str | None) -> set[str]:
